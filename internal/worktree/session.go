@@ -45,7 +45,7 @@ func RestoreWorktreeSession(session *WorktreeSession) {
 
 
 func sessionFilePath(repoRoot string) string {
-	return filepath.Join(repoRoot, ".johnnycode", "worktree_session.json")
+	return filepath.Join(repoRoot, ".gocli", "worktree_session.json")
 }
 
 

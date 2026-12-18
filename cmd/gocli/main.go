@@ -7,9 +7,9 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"johnnycode/internal/config"
-	"johnnycode/internal/hooks"
-	"johnnycode/internal/tui"
+	"gocli/internal/config"
+	"gocli/internal/hooks"
+	"gocli/internal/tui"
 )
 
 func main() {

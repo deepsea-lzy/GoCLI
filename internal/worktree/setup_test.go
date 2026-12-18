@@ -16,14 +16,14 @@ func TestCopySettingsLocal(t *testing.T) {
 	copySettingsLocal(repo, wt)
 
 	
-	srcDir := filepath.Join(repo, ".johnnycode")
+	srcDir := filepath.Join(repo, ".gocli")
 	os.MkdirAll(srcDir, 0o755)
 	srcFile := filepath.Join(srcDir, "settings.local.json")
 	os.WriteFile(srcFile, []byte(`{"key":"value"}`), 0o644)
 
 	copySettingsLocal(repo, wt)
 
-	dst := filepath.Join(wt, ".johnnycode", "settings.local.json")
+	dst := filepath.Join(wt, ".gocli", "settings.local.json")
 	data, err := os.ReadFile(dst)
 	if err != nil {
 		t.Fatalf("settings not copied: %v", err)

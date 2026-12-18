@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"johnnycode/internal/agent"
+	"gocli/internal/agent"
 )
 
 const LeadName = "lead"

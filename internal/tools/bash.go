@@ -115,8 +115,8 @@ func normalizeWindowsCommand(command string) string {
 
 // cappedBuffer keeps command output bounded even before the Agent layer sees
 // the ToolResult. Returning len(p) from Write lets the child process continue
-// normally while preventing an unbounded bytes.Buffer allocation in Johnny
-// Code itself.
+// normally while preventing an unbounded bytes.Buffer allocation in GoCLI
+// itself.
 type cappedBuffer struct {
 	bytes.Buffer
 	limit int

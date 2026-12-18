@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"johnnycode/internal/config"
+	"gocli/internal/config"
 )
 
 

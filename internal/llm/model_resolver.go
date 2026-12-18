@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"strings"
 
-	"johnnycode/internal/config"
+	"gocli/internal/config"
 )
 
 var modelAliases = map[string]string{

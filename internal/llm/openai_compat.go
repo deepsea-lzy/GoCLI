@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"johnnycode/internal/config"
-	"johnnycode/internal/conversation"
+	"gocli/internal/config"
+	"gocli/internal/conversation"
 
 	"github.com/openai/openai-go"
 	"github.com/openai/openai-go/option"
@@ -27,7 +27,7 @@ func newOpenAICompatClient(cfg *config.ProviderConfig, systemPrompt string) (*op
 	apiKey := cfg.ResolveAPIKey()
 	if apiKey == "" {
 		return nil, &AuthenticationError{
-			Message: "OpenAI-compatible API key not found. Set it in .johnnycode/config.yaml or via OPENAI_API_KEY env var.",
+			Message: "OpenAI-compatible API key not found. Set it in .gocli/config.yaml or via OPENAI_API_KEY env var.",
 		}
 	}
 

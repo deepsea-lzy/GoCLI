@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"johnnycode/internal/conversation"
-	"johnnycode/internal/llm"
-	"johnnycode/internal/memory"
-	"johnnycode/internal/tools"
+	"gocli/internal/conversation"
+	"gocli/internal/llm"
+	"gocli/internal/memory"
+	"gocli/internal/tools"
 )
 
 

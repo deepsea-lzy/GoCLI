@@ -10,17 +10,17 @@ import (
 	"strings"
 	"time"
 
-	"johnnycode/internal/compact"
-	"johnnycode/internal/conversation"
-	"johnnycode/internal/filehistory"
-	"johnnycode/internal/hooks"
-	"johnnycode/internal/llm"
-	"johnnycode/internal/permissions"
-	"johnnycode/internal/planfile"
-	"johnnycode/internal/prompt"
-	"johnnycode/internal/session"
-	"johnnycode/internal/toolresult"
-	"johnnycode/internal/tools"
+	"gocli/internal/compact"
+	"gocli/internal/conversation"
+	"gocli/internal/filehistory"
+	"gocli/internal/hooks"
+	"gocli/internal/llm"
+	"gocli/internal/permissions"
+	"gocli/internal/planfile"
+	"gocli/internal/prompt"
+	"gocli/internal/session"
+	"gocli/internal/toolresult"
+	"gocli/internal/tools"
 )
 
 const (

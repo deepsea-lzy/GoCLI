@@ -8,11 +8,11 @@ import (
 	"strings"
 	"syscall"
 
-	"johnnycode/internal/agent"
-	"johnnycode/internal/config"
-	"johnnycode/internal/llm"
-	"johnnycode/internal/teams"
-	"johnnycode/internal/tools"
+	"gocli/internal/agent"
+	"gocli/internal/config"
+	"gocli/internal/llm"
+	"gocli/internal/teams"
+	"gocli/internal/tools"
 )
 
 type teammateArgs struct {

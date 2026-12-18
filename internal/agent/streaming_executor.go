@@ -4,9 +4,9 @@ import (
 	"context"
 	"sync"
 
-	"johnnycode/internal/llm"
-	"johnnycode/internal/permissions"
-	"johnnycode/internal/tools"
+	"gocli/internal/llm"
+	"gocli/internal/permissions"
+	"gocli/internal/tools"
 )
 
 type StreamingExecutor struct {

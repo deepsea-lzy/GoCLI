@@ -9,7 +9,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"johnnycode/internal/tools"
+	"gocli/internal/tools"
 )
 
 type DecisionEffect string

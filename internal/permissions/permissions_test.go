@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"johnnycode/internal/tools"
+	"gocli/internal/tools"
 )
 
 type fakeTool struct {

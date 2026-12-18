@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"johnnycode/internal/config"
-	"johnnycode/internal/conversation"
+	"gocli/internal/config"
+	"gocli/internal/conversation"
 
 	"github.com/anthropics/anthropic-sdk-go"
 	"github.com/anthropics/anthropic-sdk-go/option"
@@ -45,7 +45,7 @@ func newAnthropicClient(cfg *config.ProviderConfig, systemPrompt string) (*anthr
 	apiKey := cfg.ResolveAPIKey()
 	if apiKey == "" {
 		return nil, &AuthenticationError{
-			Message: "Anthropic API key not found. Set it in .johnnycode/config.yaml or via ANTHROPIC_API_KEY env var.",
+			Message: "Anthropic API key not found. Set it in .gocli/config.yaml or via ANTHROPIC_API_KEY env var.",
 		}
 	}
 

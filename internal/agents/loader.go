@@ -37,7 +37,7 @@ func getBuiltinSpecs() map[string]SubAgentSpec {
 	for name, spec := range BuiltinSpecs {
 		result[name] = spec
 	}
-	if os.Getenv("JOHNNYCODE_VERIFICATION_AGENT") == "true" {
+	if os.Getenv("GOCLI_VERIFICATION_AGENT") == "true" {
 		result[VerificationAgentType] = verificationSpec
 	}
 	return result
@@ -60,11 +60,11 @@ func (l *AgentLoader) LoadAll() error {
 
 	home, _ := os.UserHomeDir()
 	if home != "" {
-		l.loadDir(filepath.Join(home, ".johnnycode", "agents"), "user")
+		l.loadDir(filepath.Join(home, ".gocli", "agents"), "user")
 	}
 
 	if l.workDir != "" {
-		l.loadDir(filepath.Join(l.workDir, ".johnnycode", "agents"), "project")
+		l.loadDir(filepath.Join(l.workDir, ".gocli", "agents"), "project")
 	}
 
 	return nil
@@ -85,7 +85,7 @@ func (l *AgentLoader) loadDir(dir, source string) {
 			msg := fmt.Sprintf("%s: %v", path, err)
 			l.FailedFiles = append(l.FailedFiles, msg)
 			if l.ErrorWriter != nil {
-				fmt.Fprintf(l.ErrorWriter, "[johnnycode] agent definition skipped — %s\n", msg)
+				fmt.Fprintf(l.ErrorWriter, "[gocli] agent definition skipped — %s\n", msg)
 			}
 			continue
 		}

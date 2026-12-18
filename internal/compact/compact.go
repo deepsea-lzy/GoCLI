@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"strings"
 
-	"johnnycode/internal/conversation"
-	"johnnycode/internal/llm"
-	"johnnycode/internal/session"
+	"gocli/internal/conversation"
+	"gocli/internal/llm"
+	"gocli/internal/session"
 )
 
 const (

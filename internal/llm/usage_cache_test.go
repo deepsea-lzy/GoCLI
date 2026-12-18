@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"johnnycode/internal/config"
-	"johnnycode/internal/conversation"
+	"gocli/internal/config"
+	"gocli/internal/conversation"
 )
 
 

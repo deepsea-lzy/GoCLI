@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"johnnycode/internal/tools"
+	"gocli/internal/tools"
 )
 
 type dummyTool struct {

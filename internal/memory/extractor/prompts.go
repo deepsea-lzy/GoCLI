@@ -12,7 +12,7 @@ import (
 	"fmt"
 	"strings"
 
-	"johnnycode/internal/memory"
+	"gocli/internal/memory"
 )
 
 

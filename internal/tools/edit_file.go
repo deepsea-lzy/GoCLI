@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"johnnycode/internal/filehistory"
+	"gocli/internal/filehistory"
 )
 
 type EditFileTool struct {

@@ -17,7 +17,7 @@ type entry struct {
 }
 
 func historyFilePath(dir string) string {
-	return filepath.Join(dir, ".johnnycode", "prompt_history.jsonl")
+	return filepath.Join(dir, ".gocli", "prompt_history.jsonl")
 }
 
 func Load(dir string) []string {

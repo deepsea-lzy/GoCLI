@@ -54,15 +54,15 @@ func DiscoverInstructions(workDir string) []InstructionSource {
 	seen := map[string]bool{}
 
 	if home, err := os.UserHomeDir(); err == nil {
-		add(&sources, seen, filepath.Join(home, ".johnnycode", "JOHNNYCODE.md"))
-		add(&sources, seen, filepath.Join(home, ".johnnycode", "AGENTS.md"))
+		add(&sources, seen, filepath.Join(home, ".gocli", "GOCLI.md"))
+		add(&sources, seen, filepath.Join(home, ".gocli", "AGENTS.md"))
 	}
 	for _, dir := range projectInstructionDirs(workDir) {
-		add(&sources, seen, filepath.Join(dir, "JOHNNYCODE.md"))
+		add(&sources, seen, filepath.Join(dir, "GOCLI.md"))
 		add(&sources, seen, filepath.Join(dir, "AGENTS.md"))
 	}
-	add(&sources, seen, filepath.Join(workDir, ".johnnycode", "INSTRUCTIONS.md"))
-	add(&sources, seen, filepath.Join(workDir, "JOHNNYCODE.local.md"))
+	add(&sources, seen, filepath.Join(workDir, ".gocli", "INSTRUCTIONS.md"))
+	add(&sources, seen, filepath.Join(workDir, "GOCLI.local.md"))
 	return sources
 }
 

@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"johnnycode/internal/conversation"
-	"johnnycode/internal/tools"
+	"gocli/internal/conversation"
+	"gocli/internal/tools"
 )
 
 

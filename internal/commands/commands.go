@@ -228,7 +228,7 @@ func CreateDefaultRegistry() *Registry {
 		Type:        TypeLocal,
 		Handler: func(ctx *Context) string {
 			var sb strings.Builder
-			sb.WriteString("Johnny Code 状态\n")
+			sb.WriteString("GoCLI 状态\n")
 			sb.WriteString("──────────────\n")
 			sb.WriteString(fmt.Sprintf("  模式：     %s\n", ctx.PermissionMode()))
 			input, output := ctx.TokenCount()
@@ -348,7 +348,7 @@ func CreateDefaultRegistry() *Registry {
 		Handler: func(ctx *Context) string {
 			skills := ctx.SkillList()
 			if len(skills) == 0 {
-				return "没有已安装的技能。\n\n将技能添加到 .johnnycode/skills/<技能名>/SKILL.md"
+				return "没有已安装的技能。\n\n将技能添加到 .gocli/skills/<技能名>/SKILL.md"
 			}
 			var sb strings.Builder
 			sb.WriteString(fmt.Sprintf("可用技能（%d）：\n\n", len(skills)))

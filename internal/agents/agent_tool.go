@@ -10,14 +10,14 @@ import (
 	"strings"
 	"time"
 
-	"johnnycode/internal/agent"
-	"johnnycode/internal/conversation"
-	"johnnycode/internal/llm"
-	"johnnycode/internal/permissions"
-	"johnnycode/internal/teams"
-	"johnnycode/internal/toolresult"
-	"johnnycode/internal/tools"
-	"johnnycode/internal/worktree"
+	"gocli/internal/agent"
+	"gocli/internal/conversation"
+	"gocli/internal/llm"
+	"gocli/internal/permissions"
+	"gocli/internal/teams"
+	"gocli/internal/toolresult"
+	"gocli/internal/tools"
+	"gocli/internal/worktree"
 )
 
 

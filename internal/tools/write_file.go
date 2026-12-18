@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"johnnycode/internal/filehistory"
+	"gocli/internal/filehistory"
 )
 
 type WriteFileTool struct {

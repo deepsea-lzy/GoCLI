@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"johnnycode/internal/config"
-	"johnnycode/internal/conversation"
+	"gocli/internal/config"
+	"gocli/internal/conversation"
 )
 
 func fakeAnthropicSSE(w http.ResponseWriter, r *http.Request) []byte {

@@ -24,14 +24,14 @@ const AutoMemEntrypointName = "MEMORY.md"
 
 
 func GetAutoMemPath(projectRoot string) string {
-	if override := os.Getenv("JOHNNYCODE_REMOTE_MEMORY_DIR"); override != "" {
+	if override := os.Getenv("GOCLI_REMOTE_MEMORY_DIR"); override != "" {
 		return strings.TrimRight(override, string(filepath.Separator)) + string(filepath.Separator)
 	}
 	abs, err := filepath.Abs(projectRoot)
 	if err != nil {
 		abs = projectRoot
 	}
-	return filepath.Join(abs, ".johnnycode", "memory") + string(filepath.Separator)
+	return filepath.Join(abs, ".gocli", "memory") + string(filepath.Separator)
 }
 
 
@@ -73,7 +73,7 @@ func GetUserAutoMemPath() string {
 	if err != nil || home == "" {
 		return ""
 	}
-	return filepath.Join(home, ".johnnycode", "memory") + string(filepath.Separator)
+	return filepath.Join(home, ".gocli", "memory") + string(filepath.Separator)
 }
 
 

@@ -7,7 +7,7 @@ import (
 )
 
 func TestBuildWorktreeNotice(t *testing.T) {
-	notice := BuildWorktreeNotice("/home/user/project", "/home/user/project/.johnnycode/worktrees/agent-a1234567")
+	notice := BuildWorktreeNotice("/home/user/project", "/home/user/project/.gocli/worktrees/agent-a1234567")
 
 	
 	if !strings.Contains(notice, "/home/user/project") {

@@ -8,10 +8,10 @@ import (
 	"sync"
 	"time"
 
-	"johnnycode/internal/agent"
-	"johnnycode/internal/conversation"
-	"johnnycode/internal/llm"
-	"johnnycode/internal/tools"
+	"gocli/internal/agent"
+	"gocli/internal/conversation"
+	"gocli/internal/llm"
+	"gocli/internal/tools"
 )
 
 type TeamMode string
@@ -22,11 +22,11 @@ const (
 )
 
 func teamsBaseDir() string {
-	if dir := os.Getenv("JOHNNYCODE_TEAMS_DIR"); dir != "" {
+	if dir := os.Getenv("GOCLI_TEAMS_DIR"); dir != "" {
 		return dir
 	}
 	wd, _ := os.Getwd()
-	return filepath.Join(wd, ".johnnycode", "teams")
+	return filepath.Join(wd, ".gocli", "teams")
 }
 
 type Member struct {

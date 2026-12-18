@@ -75,10 +75,10 @@ func LoadCatalog(workDir string) *Catalog {
 	}
 
 	if home, err := os.UserHomeDir(); err == nil {
-		loadTierInto(c, filepath.Join(home, ".johnnycode", "skills"), "user")
+		loadTierInto(c, filepath.Join(home, ".gocli", "skills"), "user")
 	}
 
-	loadTierInto(c, filepath.Join(workDir, ".johnnycode", "skills"), "project")
+	loadTierInto(c, filepath.Join(workDir, ".gocli", "skills"), "project")
 
 	return c
 }
@@ -93,9 +93,9 @@ func LoadSkills(workDir string) *Catalog {
 	c := NewCatalog()
 	c.workDir = workDir
 	if home, err := os.UserHomeDir(); err == nil {
-		loadTierEager(c, filepath.Join(home, ".johnnycode", "skills"), "user")
+		loadTierEager(c, filepath.Join(home, ".gocli", "skills"), "user")
 	}
-	loadTierEager(c, filepath.Join(workDir, ".johnnycode", "skills"), "project")
+	loadTierEager(c, filepath.Join(workDir, ".gocli", "skills"), "project")
 	return c
 }
 

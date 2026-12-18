@@ -3,7 +3,7 @@ package agents
 import (
 	"strings"
 
-	"johnnycode/internal/tools"
+	"gocli/internal/tools"
 )
 
 var AllAgentDisallowedTools = map[string]bool{

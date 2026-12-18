@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"johnnycode/internal/conversation"
-	"johnnycode/internal/llm"
-	"johnnycode/internal/prompt"
-	"johnnycode/internal/skills"
-	"johnnycode/internal/tools"
+	"gocli/internal/conversation"
+	"gocli/internal/llm"
+	"gocli/internal/prompt"
+	"gocli/internal/skills"
+	"gocli/internal/tools"
 )
 
 type mockClient struct {
@@ -562,7 +562,7 @@ Output files directly using WriteFile.
 func TestSkillCreatorOutputsToCorrectDirectory(t *testing.T) {
 
 	workDir := t.TempDir()
-	skillsDir := filepath.Join(workDir, ".johnnycode", "skills")
+	skillsDir := filepath.Join(workDir, ".gocli", "skills")
 	os.MkdirAll(skillsDir, 0o755)
 
 	creatorDir := filepath.Join(skillsDir, "skill-creator")
@@ -574,8 +574,8 @@ description: Create new skills
 
 # Skill Creator
 
-New skills MUST be created under the .johnnycode/skills/ directory.
-The full path should be .johnnycode/skills/<skill-name>/SKILL.md.
+New skills MUST be created under the .gocli/skills/ directory.
+The full path should be .gocli/skills/<skill-name>/SKILL.md.
 `), 0o644)
 
 	catalog, _ := skills.LoadFromDirectory(skillsDir)
@@ -833,7 +833,7 @@ func TestRealSkillsLoadAndRunSimulation(t *testing.T) {
 
 	wd, _ := os.Getwd()
 	for {
-		if _, err := os.Stat(filepath.Join(wd, ".johnnycode", "skills")); err == nil {
+		if _, err := os.Stat(filepath.Join(wd, ".gocli", "skills")); err == nil {
 			break
 		}
 		parent := filepath.Dir(wd)
@@ -842,9 +842,9 @@ func TestRealSkillsLoadAndRunSimulation(t *testing.T) {
 		}
 		wd = parent
 	}
-	skillsDir := filepath.Join(wd, ".johnnycode", "skills")
+	skillsDir := filepath.Join(wd, ".gocli", "skills")
 	if _, err := os.Stat(skillsDir); os.IsNotExist(err) {
-		t.Skip("No .johnnycode/skills directory")
+		t.Skip("No .gocli/skills directory")
 	}
 
 	catalog, _ := skills.LoadFromDirectory(skillsDir)

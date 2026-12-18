@@ -430,9 +430,9 @@ func runCommand(h Hook, ctx HookContext) HookResult {
 
 	cmd := exec.CommandContext(execCtx, "bash", "-c", h.Action.Command)
 	cmd.Env = append(cmd.Environ(),
-		"JOHNNYCODE_EVENT="+string(ctx.EventName),
-		"JOHNNYCODE_TOOL="+ctx.ToolName,
-		"JOHNNYCODE_FILE_PATH="+ctx.FilePath,
+		"GOCLI_EVENT="+string(ctx.EventName),
+		"GOCLI_TOOL="+ctx.ToolName,
+		"GOCLI_FILE_PATH="+ctx.FilePath,
 	)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout

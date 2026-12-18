@@ -7,11 +7,11 @@ import (
 	"sync"
 	"time"
 
-	"johnnycode/internal/agent"
-	"johnnycode/internal/conversation"
-	"johnnycode/internal/llm"
-	"johnnycode/internal/permissions"
-	"johnnycode/internal/tools"
+	"gocli/internal/agent"
+	"gocli/internal/conversation"
+	"gocli/internal/llm"
+	"gocli/internal/permissions"
+	"gocli/internal/tools"
 )
 
 type TaskStatus string
@@ -205,7 +205,7 @@ type SubAgentSpec struct {
 	InitialPrompt string
 
 	
-	OmitJohnnycodeMd bool
+	OmitGocliMd bool
 
 	
 	Skills []string

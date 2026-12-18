@@ -138,7 +138,7 @@ func TestLoaderRecordsFailedFilesAndWarns(t *testing.T) {
 	
 	
 	dir := t.TempDir()
-	agentsDir := filepath.Join(dir, ".johnnycode", "agents")
+	agentsDir := filepath.Join(dir, ".gocli", "agents")
 	os.MkdirAll(agentsDir, 0o755)
 
 	good := `---
@@ -185,7 +185,7 @@ permissionMode: acceptEdits
 background: true
 isolation: worktree
 memory: project
-omitJohnnycodeMd: true
+omitGocliMd: true
 initialPrompt: "kick off with this"
 skills: ["lint", "test"]
 requiredMcpServers: ["github"]
@@ -211,8 +211,8 @@ body`
 	if def.Memory != AgentMemoryScopeProject {
 		t.Errorf("Memory = %q, want %q", def.Memory, AgentMemoryScopeProject)
 	}
-	if !def.OmitJohnnycodeMd {
-		t.Error("OmitJohnnycodeMd should be true")
+	if !def.OmitGocliMd {
+		t.Error("OmitGocliMd should be true")
 	}
 	if def.InitialPrompt != "kick off with this" {
 		t.Errorf("InitialPrompt = %q", def.InitialPrompt)
@@ -267,7 +267,7 @@ func TestHasRequiredMcpServers(t *testing.T) {
 
 func TestLoaderProjectOverridesBuiltin(t *testing.T) {
 	dir := t.TempDir()
-	agentsDir := filepath.Join(dir, ".johnnycode", "agents")
+	agentsDir := filepath.Join(dir, ".gocli", "agents")
 	os.MkdirAll(agentsDir, 0755)
 
 	content := `---

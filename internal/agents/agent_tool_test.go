@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"johnnycode/internal/conversation"
-	"johnnycode/internal/permissions"
-	"johnnycode/internal/tools"
+	"gocli/internal/conversation"
+	"gocli/internal/permissions"
+	"gocli/internal/tools"
 )
 
 func TestBuildForkedConversationPreservesThinkingBlocks(t *testing.T) {

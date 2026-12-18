@@ -8,7 +8,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"johnnycode/internal/hooks"
+	"gocli/internal/hooks"
 )
 
 var envKeyMap = map[string]string{
@@ -238,10 +238,10 @@ func LoadConfig(path string) (*AppConfig, error) {
 
 	home, _ := os.UserHomeDir()
 	candidates := []string{
-		filepath.Join(home, ".johnnycode", "config.yaml"),   
+		filepath.Join(home, ".gocli", "config.yaml"),   
 		filepath.Join(wd, "config.yaml"),                     
-		filepath.Join(wd, ".johnnycode", "config.yaml"),      
-		filepath.Join(wd, ".johnnycode", "config.local.yaml"), 
+		filepath.Join(wd, ".gocli", "config.yaml"),      
+		filepath.Join(wd, ".gocli", "config.local.yaml"), 
 	}
 
 	var merged *AppConfig
@@ -261,7 +261,7 @@ func LoadConfig(path string) (*AppConfig, error) {
 	}
 
 	if merged == nil {
-		return nil, &ConfigError{Message: "No config file found. Expected .johnnycode/config.yaml in project or ~/.johnnycode/config.yaml"}
+		return nil, &ConfigError{Message: "No config file found. Expected .gocli/config.yaml in project or ~/.gocli/config.yaml"}
 	}
 
 	if err := validateProviders(merged); err != nil {
@@ -272,7 +272,7 @@ func LoadConfig(path string) (*AppConfig, error) {
 	
 	home, _ = os.UserHomeDir()
 	if home != "" {
-		globalPath := filepath.Join(home, ".johnnycode", "config.yaml")
+		globalPath := filepath.Join(home, ".gocli", "config.yaml")
 		if _, statErr := os.Stat(globalPath); os.IsNotExist(statErr) {
 			projectPath := filepath.Join(wd, "config.yaml")
 			if _, projectErr := os.Stat(projectPath); projectErr == nil {

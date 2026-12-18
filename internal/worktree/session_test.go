@@ -60,7 +60,7 @@ func TestSaveLoadWorktreeSession(t *testing.T) {
 	}
 
 	
-	path := filepath.Join(dir, ".johnnycode", "worktree_session.json")
+	path := filepath.Join(dir, ".gocli", "worktree_session.json")
 	if _, err := os.Stat(path); err != nil {
 		t.Fatalf("session file not created: %v", err)
 	}

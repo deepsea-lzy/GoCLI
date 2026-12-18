@@ -1,7 +1,7 @@
 
 package toolresult
 
-import "johnnycode/internal/conversation"
+import "gocli/internal/conversation"
 
 
 

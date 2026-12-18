@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"johnnycode/internal/conversation"
+	"gocli/internal/conversation"
 )
 
 const (
@@ -19,7 +19,7 @@ const (
 
 	KeepRecentTurns = 10
 
-	SpillSubdir = ".johnnycode/tool_results"
+	SpillSubdir = ".gocli/tool_results"
 )
 
 const (

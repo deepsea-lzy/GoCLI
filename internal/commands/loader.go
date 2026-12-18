@@ -57,10 +57,10 @@ func LoadDir(dir string) []*Command {
 func LoadUserCommands(workDir string) []*Command {
 	var dirs []string
 	if home, err := os.UserHomeDir(); err == nil {
-		dirs = append(dirs, filepath.Join(home, ".johnnycode", "commands"))
+		dirs = append(dirs, filepath.Join(home, ".gocli", "commands"))
 	}
 	dirs = append(dirs,
-		filepath.Join(workDir, ".johnnycode", "commands"),
+		filepath.Join(workDir, ".gocli", "commands"),
 	)
 
 	merged := map[string]*Command{}

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"johnnycode/internal/worktree"
+	"gocli/internal/worktree"
 )
 
 

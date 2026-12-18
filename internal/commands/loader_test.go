@@ -125,8 +125,8 @@ body
 
 func TestLoadUserCommandsMergesAndOverrides(t *testing.T) {
 	work := t.TempDir()
-	mewProj := filepath.Join(work, ".johnnycode", "commands")
-	mustWrite(t, filepath.Join(mewProj, "shared.md"), `from johnnycode`)
+	mewProj := filepath.Join(work, ".gocli", "commands")
+	mustWrite(t, filepath.Join(mewProj, "shared.md"), `from gocli`)
 	mustWrite(t, filepath.Join(mewProj, "only-mew.md"), `mew only`)
 
 	cmds := LoadUserCommands(work)
@@ -134,8 +134,8 @@ func TestLoadUserCommandsMergesAndOverrides(t *testing.T) {
 	for _, c := range cmds {
 		names[c.Name] = c.Handler(&Context{})
 	}
-	if !strings.Contains(names["shared"], "from johnnycode") {
-		t.Errorf("expected 'from johnnycode'; got %q", names["shared"])
+	if !strings.Contains(names["shared"], "from gocli") {
+		t.Errorf("expected 'from gocli'; got %q", names["shared"])
 	}
 	if !strings.Contains(names["only-mew"], "mew only") {
 		t.Errorf("only-mew lost: %v", names)

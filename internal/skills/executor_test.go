@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"johnnycode/internal/conversation"
-	"johnnycode/internal/tools"
+	"gocli/internal/conversation"
+	"gocli/internal/tools"
 )
 
 

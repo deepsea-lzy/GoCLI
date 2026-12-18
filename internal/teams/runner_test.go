@@ -13,11 +13,11 @@ import (
 
 
 func TestMain(m *testing.M) {
-	tmp, err := os.MkdirTemp("", "johnnycode-teams-test-")
+	tmp, err := os.MkdirTemp("", "gocli-teams-test-")
 	if err != nil {
 		panic(err)
 	}
-	_ = os.Setenv("JOHNNYCODE_TEAMS_DIR", filepath.Join(tmp, "teams"))
+	_ = os.Setenv("GOCLI_TEAMS_DIR", filepath.Join(tmp, "teams"))
 	code := m.Run()
 	_ = os.RemoveAll(tmp)
 	os.Exit(code)

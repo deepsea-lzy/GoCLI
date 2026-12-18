@@ -6,7 +6,7 @@ import (
 	"encoding/hex"
 	"fmt"
 
-	"johnnycode/internal/worktree"
+	"gocli/internal/worktree"
 )
 
 

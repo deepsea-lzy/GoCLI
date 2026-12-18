@@ -7,9 +7,9 @@ import (
 	"os"
 	"strings"
 
-	"johnnycode/internal/agent"
-	"johnnycode/internal/llm"
-	"johnnycode/internal/tools"
+	"gocli/internal/agent"
+	"gocli/internal/llm"
+	"gocli/internal/tools"
 )
 
 
@@ -143,7 +143,7 @@ func (t *Team) recordExternalMember(name, paneID string) {
 func BuildTeammateCLI(teamName, memberName, workdir string) (string, error) {
 	exe, err := os.Executable()
 	if err != nil {
-		return "", fmt.Errorf("locate johnnycode binary: %w", err)
+		return "", fmt.Errorf("locate gocli binary: %w", err)
 	}
 	if workdir == "" {
 		workdir, _ = os.Getwd()

@@ -76,7 +76,7 @@ type AgentDefinition struct {
 
 	
 	
-	OmitJohnnycodeMd bool `yaml:"omitJohnnycodeMd"`
+	OmitGocliMd bool `yaml:"omitGocliMd"`
 
 	
 	SystemPrompt string `yaml:"-"`
@@ -175,7 +175,7 @@ func (d *AgentDefinition) ToSpec() SubAgentSpec {
 		Background:           d.Background,
 		Isolation:            d.Isolation,
 		InitialPrompt:        d.InitialPrompt,
-		OmitJohnnycodeMd:         d.OmitJohnnycodeMd,
+		OmitGocliMd:         d.OmitGocliMd,
 		Skills:               d.Skills,
 		Memory:               d.Memory,
 		McpServers:           d.McpServers,

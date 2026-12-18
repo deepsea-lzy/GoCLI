@@ -8,13 +8,13 @@ import (
 	"sync"
 	"time"
 
-	"johnnycode/internal/agent"
-	"johnnycode/internal/agents"
-	"johnnycode/internal/conversation"
-	"johnnycode/internal/llm"
-	"johnnycode/internal/memory"
-	"johnnycode/internal/permissions"
-	"johnnycode/internal/tools"
+	"gocli/internal/agent"
+	"gocli/internal/agents"
+	"gocli/internal/conversation"
+	"gocli/internal/llm"
+	"gocli/internal/memory"
+	"gocli/internal/permissions"
+	"gocli/internal/tools"
 )
 
 type Deps struct {

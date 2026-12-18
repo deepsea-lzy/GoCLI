@@ -5,8 +5,8 @@ import (
 	"context"
 	"fmt"
 
-	"johnnycode/internal/config"
-	"johnnycode/internal/conversation"
+	"gocli/internal/config"
+	"gocli/internal/conversation"
 )
 
 type Client interface {

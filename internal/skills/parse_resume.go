@@ -8,7 +8,7 @@ import (
 	"regexp"
 	"strings"
 
-	"johnnycode/internal/tools"
+	"gocli/internal/tools"
 )
 
 func init() {

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"johnnycode/internal/conversation"
+	"gocli/internal/conversation"
 )
 
 func oneToolResultMsg(results ...conversation.ToolResultBlock) *conversation.Manager {

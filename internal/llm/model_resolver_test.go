@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"johnnycode/internal/config"
+	"gocli/internal/config"
 )
 
 func TestModelResolverAliasOfficialAnthropic(t *testing.T) {

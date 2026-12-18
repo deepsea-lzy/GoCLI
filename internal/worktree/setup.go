@@ -27,7 +27,7 @@ func performPostCreationSetup(ctx context.Context, repoRoot, worktreePath string
 
 
 func copySettingsLocal(repoRoot, worktreePath string) {
-	relPath := filepath.Join(".johnnycode", "settings.local.json")
+	relPath := filepath.Join(".gocli", "settings.local.json")
 	src := filepath.Join(repoRoot, relPath)
 	dst := filepath.Join(worktreePath, relPath)
 

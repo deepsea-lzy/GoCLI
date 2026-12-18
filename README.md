@@ -1,4 +1,4 @@
-# Johnny Code
+# GoCLI
 
 一个运行在终端中的 AI 编程助手，基于 Go + Bubble Tea 构建。支持多模型、子代理、技能系统、团队协作、MCP、记忆管理等能力。
 
@@ -13,18 +13,18 @@
 
 ```bash
 # 1. 克隆项目
-git clone git@github.com:Johnny-Cheung/Johnny-Code.git
-cd "Johnny Code"
+git clone git@github.com:Johnny-Cheung/Johnny-Code.git GoCLI
+cd "GoCLI"
 
 # 2. 配置 API
 cp config.example.yaml config.yaml
 # 编辑 config.yaml，填入你的 API 信息
 
 # 3. 首次启动
-go run ./cmd/johnnycode/
+go run ./cmd/gocli/
 ```
 
-首次启动时，程序会自动将项目根目录的 `config.yaml` 复制到 `~/.johnnycode/config.yaml`，之后在任意目录下输入 `johnnycode` 即可启动。
+首次启动时，程序会自动将项目根目录的 `config.yaml` 复制到 `~/.gocli/config.yaml`，之后在任意目录下输入 `gocli` 即可启动。
 
 ## 配置
 
@@ -45,10 +45,10 @@ permission_mode: default         # default | accept-all | plan
 
 配置加载优先级（后者覆盖前者）：
 
-1. `~/.johnnycode/config.yaml` — 用户全局
+1. `~/.gocli/config.yaml` — 用户全局
 2. `./config.yaml` — 项目根目录
-3. `.johnnycode/config.yaml` — 项目隐藏目录
-4. `.johnnycode/config.local.yaml` — 本地覆盖（不提交 git）
+3. `.gocli/config.yaml` — 项目隐藏目录
+4. `.gocli/config.local.yaml` — 本地覆盖（不提交 git）
 
 ## 功能
 
@@ -71,12 +71,12 @@ permission_mode: default         # default | accept-all | plan
 - `plan` — 只读，架构设计专用
 - `explore` — 只读，快速代码搜索
 
-支持在 `.johnnycode/agents/` 中定义自定义代理。
+支持在 `.gocli/agents/` 中定义自定义代理。
 
 ### 技能系统
 Markdown 格式的 SOP，支持内联和 fork 两种执行模式。通过 `/技能名` 调用。
 
-技能目录结构 `~/.johnnycode/skills/<name>/SKILL.md`，可安装、可自定义工具。
+技能目录结构 `~/.gocli/skills/<name>/SKILL.md`，可安装、可自定义工具。
 
 ### 团队协作
 支持多代理团队：Leader 负责协调，队友 (teammates) 并行执行任务。支持 in-process、tmux、iTerm2 三种运行模式，团队成员间可互相通信。
@@ -85,7 +85,7 @@ Markdown 格式的 SOP，支持内联和 fork 两种执行模式。通过 `/技�
 完整支持 Model Context Protocol，可对接 stdio 或 HTTP 类型的 MCP Server，为代理扩展外部工具能力。
 
 ### 记忆系统
-自动提取和保存用户偏好、反馈、项目上下文。支持双路径：用户级（`~/.johnnycode/memory/`）和项目级（`.johnnycode/memory/`）。
+自动提取和保存用户偏好、反馈、项目上下文。支持双路径：用户级（`~/.gocli/memory/`）和项目级（`.gocli/memory/`）。
 
 ### 工作区隔离
 子代理可在独立 git worktree 中运行，避免并发编辑冲突。自动清理无变化的 worktree。
@@ -100,10 +100,10 @@ Markdown 格式的 SOP，支持内联和 fork 两种执行模式。通过 `/技�
 
 可以在以下位置创建指令文件，代理会自动加载：
 
-- `~/.johnnycode/JOHNNYCODE.md`
-- `~/.johnnycode/AGENTS.md`
-- 项目级 `JOHNNYCODE.md` / `AGENTS.md`
-- `.johnnycode/INSTRUCTIONS.md`
+- `~/.gocli/GOCLI.md`
+- `~/.gocli/AGENTS.md`
+- 项目级 `GOCLI.md` / `AGENTS.md`
+- `.gocli/INSTRUCTIONS.md`
 
 支持 `@include` 指令引用其他文件。
 
@@ -118,7 +118,7 @@ Markdown 格式的 SOP，支持内联和 fork 两种执行模式。通过 `/技�
 ## 项目结构
 
 ```
-cmd/johnnycode/      入口
+cmd/gocli/      入口
 internal/
   tui/               Bubble Tea 终端界面
   agent/             代理核心循环

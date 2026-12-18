@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-const PlansDir = ".johnnycode/plans"
+const PlansDir = ".gocli/plans"
 
 var currentPlanPath string
 

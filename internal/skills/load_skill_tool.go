@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"johnnycode/internal/tools"
+	"gocli/internal/tools"
 )
 
 

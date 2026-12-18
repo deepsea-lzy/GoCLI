@@ -11,7 +11,7 @@ import (
 
 
 func WorktreesDir(repoRoot string) string {
-	return filepath.Join(repoRoot, ".johnnycode", "worktrees")
+	return filepath.Join(repoRoot, ".gocli", "worktrees")
 }
 
 

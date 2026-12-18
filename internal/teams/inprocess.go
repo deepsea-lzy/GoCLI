@@ -5,9 +5,9 @@ import (
 	"context"
 	"strings"
 
-	"johnnycode/internal/agent"
-	"johnnycode/internal/llm"
-	"johnnycode/internal/tools"
+	"gocli/internal/agent"
+	"gocli/internal/llm"
+	"gocli/internal/tools"
 )
 
 

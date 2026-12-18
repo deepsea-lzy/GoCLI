@@ -45,11 +45,11 @@ Do the thing.
 	t.Logf("Skill body: %s", skill.PromptBody)
 }
 
-func TestLoadJohnnycodeSkills(t *testing.T) {
+func TestLoadGocliSkills(t *testing.T) {
 	wd, _ := os.Getwd()
 
 	for {
-		if _, err := os.Stat(filepath.Join(wd, ".johnnycode", "skills")); err == nil {
+		if _, err := os.Stat(filepath.Join(wd, ".gocli", "skills")); err == nil {
 			break
 		}
 		parent := filepath.Dir(wd)
@@ -59,9 +59,9 @@ func TestLoadJohnnycodeSkills(t *testing.T) {
 		wd = parent
 	}
 
-	skillsDir := filepath.Join(wd, ".johnnycode", "skills")
+	skillsDir := filepath.Join(wd, ".gocli", "skills")
 	if _, err := os.Stat(skillsDir); os.IsNotExist(err) {
-		t.Skip("No .johnnycode/skills directory found")
+		t.Skip("No .gocli/skills directory found")
 	}
 
 	catalog, err := LoadFromDirectory(skillsDir)
@@ -116,29 +116,29 @@ func TestSkillRenderNoArgsReturnsBody(t *testing.T) {
 
 func TestLoadSkillsMergesPriority(t *testing.T) {
 	work := t.TempDir()
-	johnnycodeDir := filepath.Join(work, ".johnnycode", "skills", "shared")
-	if err := os.MkdirAll(johnnycodeDir, 0o755); err != nil {
+	gocliDir := filepath.Join(work, ".gocli", "skills", "shared")
+	if err := os.MkdirAll(gocliDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	os.WriteFile(filepath.Join(johnnycodeDir, "SKILL.md"), []byte(`---
+	os.WriteFile(filepath.Join(gocliDir, "SKILL.md"), []byte(`---
 name: shared
-description: project skill from .johnnycode
+description: project skill from .gocli
 ---
-johnnycode body`), 0o644)
+gocli body`), 0o644)
 
 	catalog := LoadSkills(work)
 	got := catalog.Get("shared")
 	if got == nil {
 		t.Fatal("merged catalog missing 'shared'")
 	}
-	if !strings.Contains(got.PromptBody, "johnnycode body") {
-		t.Errorf("expected johnnycode body; got body=%q", got.PromptBody)
+	if !strings.Contains(got.PromptBody, "gocli body") {
+		t.Errorf("expected gocli body; got body=%q", got.PromptBody)
 	}
 }
 
 func TestLoadSkillsAllowedTools(t *testing.T) {
 	dir := t.TempDir()
-	skillDir := filepath.Join(dir, ".johnnycode", "skills", "limited")
+	skillDir := filepath.Join(dir, ".gocli", "skills", "limited")
 	os.MkdirAll(skillDir, 0o755)
 	os.WriteFile(filepath.Join(skillDir, "SKILL.md"), []byte(`---
 name: limited
@@ -197,7 +197,7 @@ func TestSkillRenderInlineNoForkWrapper(t *testing.T) {
 
 func TestLoadSkillsContextFork(t *testing.T) {
 	dir := t.TempDir()
-	skillDir := filepath.Join(dir, ".johnnycode", "skills", "forky")
+	skillDir := filepath.Join(dir, ".gocli", "skills", "forky")
 	os.MkdirAll(skillDir, 0o755)
 	os.WriteFile(filepath.Join(skillDir, "SKILL.md"), []byte(`---
 name: forky

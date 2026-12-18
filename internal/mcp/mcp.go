@@ -13,7 +13,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"johnnycode/internal/tools"
+	"gocli/internal/tools"
 )
 
 var nonAlphanumeric = regexp.MustCompile(`[^a-zA-Z0-9_]`)
@@ -32,8 +32,6 @@ func (c *ServerConfig) IsStdio() bool {
 	return c.Command != ""
 }
 
-
-
 func (c *ServerConfig) transportKind() string {
 	switch strings.ToLower(c.Transport) {
 	case "sse":
@@ -42,7 +40,6 @@ func (c *ServerConfig) transportKind() string {
 		return "http"
 	}
 }
-
 
 type headerRoundTripper struct {
 	base    http.RoundTripper
@@ -70,8 +67,8 @@ func newHTTPClient(headers map[string]string) *http.Client {
 }
 
 type Client struct {
-	config  ServerConfig
-	session *mcp.ClientSession
+	config    ServerConfig
+	session   *mcp.ClientSession
 	sdkClient *mcp.Client
 }
 
@@ -80,7 +77,7 @@ func NewClient(config ServerConfig) *Client {
 }
 
 func (c *Client) Connect(ctx context.Context) error {
-	impl := &mcp.Implementation{Name: "johnnycode", Version: "0.1.0"}
+	impl := &mcp.Implementation{Name: "gocli", Version: "0.1.0"}
 	c.sdkClient = mcp.NewClient(impl, nil)
 
 	var transport mcp.Transport
@@ -91,9 +88,7 @@ func (c *Client) Connect(ctx context.Context) error {
 		for k, v := range c.config.Env {
 			cmd.Env = append(cmd.Env, k+"="+os.ExpandEnv(v))
 		}
-		
-		
-		
+
 		cmd.Stderr = io.Discard
 		transport = &mcp.CommandTransport{Command: cmd}
 	case c.config.URL != "":
@@ -149,8 +144,6 @@ func (c *Client) Close() {
 		c.session.Close()
 	}
 }
-
-
 
 type Manager struct {
 	configs map[string]ServerConfig
@@ -236,8 +229,6 @@ func (m *Manager) Shutdown() {
 	m.clients = make(map[string]*Client)
 }
 
-
-
 type MCPToolWrapper struct {
 	serverName string
 	toolDef    *mcp.Tool
@@ -251,9 +242,9 @@ func (w *MCPToolWrapper) Name() string {
 func SanitizeName(name string) string {
 	return nonAlphanumeric.ReplaceAllString(name, "_")
 }
-func (w *MCPToolWrapper) Description() string { return w.toolDef.Description }
+func (w *MCPToolWrapper) Description() string          { return w.toolDef.Description }
 func (w *MCPToolWrapper) Category() tools.ToolCategory { return tools.CategoryCommand }
-func (w *MCPToolWrapper) ShouldDefer() bool             { return true }
+func (w *MCPToolWrapper) ShouldDefer() bool            { return true }
 
 func (w *MCPToolWrapper) Schema() map[string]any {
 	inputSchema := w.toolDef.InputSchema

@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
-	"johnnycode/internal/config"
-	"johnnycode/internal/conversation"
-	"johnnycode/internal/llm"
-	"johnnycode/internal/prompt"
-	"johnnycode/internal/skills"
-	"johnnycode/internal/tools"
+	"gocli/internal/config"
+	"gocli/internal/conversation"
+	"gocli/internal/llm"
+	"gocli/internal/prompt"
+	"gocli/internal/skills"
+	"gocli/internal/tools"
 )
 
 
@@ -52,7 +52,7 @@ func loadRealSkills(t *testing.T) (*skills.Catalog, string) {
 	t.Helper()
 	wd, _ := os.Getwd()
 	for {
-		if _, err := os.Stat(filepath.Join(wd, ".johnnycode", "skills")); err == nil {
+		if _, err := os.Stat(filepath.Join(wd, ".gocli", "skills")); err == nil {
 			break
 		}
 		parent := filepath.Dir(wd)
@@ -61,7 +61,7 @@ func loadRealSkills(t *testing.T) (*skills.Catalog, string) {
 		}
 		wd = parent
 	}
-	skillsDir := filepath.Join(wd, ".johnnycode", "skills")
+	skillsDir := filepath.Join(wd, ".gocli", "skills")
 	catalog, err := skills.LoadFromDirectory(skillsDir)
 	if err != nil {
 		t.Skipf("Cannot load skills: %v", err)
@@ -271,7 +271,7 @@ func TestLiveSkillCreatorOutputPath(t *testing.T) {
 
 	
 	workDir := t.TempDir()
-	testSkillsDir := filepath.Join(workDir, ".johnnycode", "skills")
+	testSkillsDir := filepath.Join(workDir, ".gocli", "skills")
 	os.MkdirAll(testSkillsDir, 0o755)
 
 	systemPrompt := buildSkillSystemPrompt(testSkillsDir, catalog)
@@ -317,8 +317,8 @@ func TestLiveSkillCreatorOutputPath(t *testing.T) {
 
 		wrongLocation := false
 		for _, f := range allFiles {
-			if strings.Contains(f, "SKILL.md") && !strings.Contains(f, ".johnnycode/skills/") {
-				t.Errorf("SKILL.md created at WRONG location: %s (should be under .johnnycode/skills/)", f)
+			if strings.Contains(f, "SKILL.md") && !strings.Contains(f, ".gocli/skills/") {
+				t.Errorf("SKILL.md created at WRONG location: %s (should be under .gocli/skills/)", f)
 				wrongLocation = true
 			}
 		}
@@ -364,10 +364,10 @@ func TestLiveSimpleChat(t *testing.T) {
 	conv := conversation.NewManager()
 
 	
-	text, _ := liveRound(t, ag, conv, "Reply with exactly: JOHNNYCODE_OK")
+	text, _ := liveRound(t, ag, conv, "Reply with exactly: GOCLI_OK")
 
-	if !strings.Contains(text, "JOHNNYCODE_OK") {
-		t.Errorf("expected JOHNNYCODE_OK in response, got: %s", truncate(text, 200))
+	if !strings.Contains(text, "GOCLI_OK") {
+		t.Errorf("expected GOCLI_OK in response, got: %s", truncate(text, 200))
 	}
 }
 

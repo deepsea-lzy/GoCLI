@@ -1,4 +1,4 @@
-/johnnycode
+/gocli
 config.yaml
 *.exe
 *.dll
@@ -9,7 +9,7 @@ config.yaml
 vendor/
 .idea/
 .vscode/
-.johnnycode/
+.gocli/
 .claude/
 CLAUDE.md
 docs/
