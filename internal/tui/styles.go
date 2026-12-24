@@ -17,7 +17,7 @@ var (
 
 	
 	bannerStyle = lipgloss.NewStyle().
-			Foreground(lipgloss.Color("208")).
+			Foreground(lipgloss.Color("#DA7756")).
 			Bold(true)
 
 	bannerDimStyle = lipgloss.NewStyle().

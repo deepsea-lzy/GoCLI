@@ -88,31 +88,73 @@ func (m Model) Init() tea.Cmd {
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
-		m.width = msg.Width
-		m.height = msg.Height
-		m.textarea.SetWidth(msg.Width - 4)
+		width, height := msg.Width, msg.Height
+		if width < 0 {
+			width = 0
+		}
+		if height < 0 {
+			height = 0
+		}
+		if m.ready && width == m.width && height == m.height {
+			return m, nil
+		}
+		m.width = width
+		m.height = height
+		taWidth := width - 4
+		if taWidth < 1 {
+			taWidth = 1
+		}
+		m.textarea.SetWidth(taWidth)
 
 		statusHeight := 1
 		sepHeight := 2
 		inputHeight := m.textarea.Height() + 1
-		vpHeight := msg.Height - statusHeight - sepHeight - inputHeight - 1
+		vpHeight := height - statusHeight - sepHeight - inputHeight - 1
 		if vpHeight < 1 {
 			vpHeight = 1
 		}
 
 		if !m.ready {
-			m.viewport = viewport.New(msg.Width, vpHeight)
+			m.viewport = viewport.New(width, vpHeight)
 			m.viewport.MouseWheelEnabled = false
 			m.ready = true
 			m.bannerPrinted = true
 			m.updateViewport()
 			return m, tea.Println(m.renderBanner() + "\n")
-		} else {
-			m.viewport.Width = msg.Width
-			m.viewport.Height = vpHeight
 		}
+
+		m.viewport.Width = width
+		m.viewport.Height = vpHeight
+		m.resizeTextarea()
 		m.updateViewport()
-		return m, nil
+		m.resizing = true
+		m.resizeSeq++
+		seq := m.resizeSeq
+		return m, tea.Tick(100*time.Millisecond, func(time.Time) tea.Msg {
+			return resizeDebounceMsg{seq: seq}
+		})
+
+	case resizeDebounceMsg:
+		if msg.seq != m.resizeSeq {
+			return m, nil
+		}
+		m.resizing = false
+		m.updateViewport()
+		clearScrollback := func() tea.Msg {
+			_, _ = os.Stdout.WriteString("\x1b[3J")
+			return nil
+		}
+		if m.state == stateChat && m.bannerPrinted {
+			var reprint strings.Builder
+			reprint.WriteString(m.renderBanner())
+			if m.committedUpTo > 0 {
+				reprint.WriteString("\n\n")
+				reprint.WriteString(strings.TrimRight(m.renderMessagesRange(0, m.committedUpTo), "\n"))
+			}
+			reprint.WriteString("\n")
+			return m, tea.Sequence(clearScrollback, tea.ClearScreen, tea.Println(reprint.String()))
+		}
+		return m, tea.Sequence(clearScrollback, tea.ClearScreen)
 
 	case subAgentProgressMsg:
 		p := msg.progress
@@ -402,17 +444,17 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 func (m Model) View() string {
-	if !m.ready {
+	if !m.ready || m.resizing {
 		return ""
 	}
 
 	switch m.state {
 	case stateProviderSelect:
-		return m.renderProviderSelectView()
+		return m.fitToWindow(m.renderProviderSelectView())
 	case stateChat:
-		return m.renderChatView()
+		return m.fitToWindow(m.renderChatView())
 	case stateResume:
-		return m.renderResumeView()
+		return m.fitToWindow(m.renderResumeView())
 	}
 	return ""
 }

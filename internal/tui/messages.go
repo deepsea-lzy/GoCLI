@@ -46,3 +46,7 @@ type askUserMsg struct {
 type subAgentProgressMsg struct {
 	progress agents.SubAgentProgress
 }
+
+type resizeDebounceMsg struct {
+	seq int
+}

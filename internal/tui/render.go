@@ -173,11 +173,15 @@ func (m Model) renderPermDialog() string {
 }
 
 func (m Model) renderMarkdown(content string) string {
+	wrap := m.width - 6
+	if wrap < 1 {
+		wrap = 1
+	}
 
 	r, err := glamour.NewTermRenderer(
 		glamour.WithStandardStyle("dark"),
 		glamour.WithColorProfile(termenv.TrueColor),
-		glamour.WithWordWrap(m.width-6),
+		glamour.WithWordWrap(wrap),
 	)
 	if err != nil {
 		return content

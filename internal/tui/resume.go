@@ -230,8 +230,11 @@ func (m Model) renderResumeView() string {
 			title = "(空会话)"
 		}
 		maxTitleLen := m.width - 8
-		if maxTitleLen > 0 && len(title) > maxTitleLen {
-			title = title[:maxTitleLen] + "…"
+		if maxTitleLen > 0 {
+			runes := []rune(title)
+			if len(runes) > maxTitleLen {
+				title = string(runes[:maxTitleLen]) + "…"
+			}
 		}
 
 		prefix := "  "

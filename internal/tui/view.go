@@ -11,6 +11,26 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
+func (m Model) fitToWindow(s string) string {
+	if s == "" {
+		return s
+	}
+	if m.width < 1 || m.height < 1 {
+		return ""
+	}
+	lines := strings.Split(s, "\n")
+	if len(lines) > m.height {
+		lines = lines[len(lines)-m.height:]
+	}
+	truncator := lipgloss.NewStyle().MaxWidth(m.width)
+	for i, line := range lines {
+		if lipgloss.Width(line) > m.width {
+			lines[i] = truncator.Render(line)
+		}
+	}
+	return strings.Join(lines, "\n")
+}
+
 func (m *Model) calcViewportHeight(availableHeight int) int {
 	contentLines := m.viewport.TotalLineCount()
 	if contentLines < 1 {
@@ -210,7 +230,11 @@ func (m Model) renderBanner() string {
 }
 
 func (m Model) renderSeparator() string {
-	line := strings.Repeat("─", m.width)
+	width := m.width - 1
+	if width < 0 {
+		width = 0
+	}
+	line := strings.Repeat("─", width)
 	return separatorStyle.Render(line)
 }
 

@@ -105,6 +105,8 @@ type Model struct {
 	userScrolled  bool
 	committedUpTo int
 	bannerPrinted bool
+	resizing      bool
+	resizeSeq     int
 
 	atMenuOpen bool
 	atMatches  []string
