@@ -18,4 +18,4 @@ providers:
     # context_window: 200000     # 可选，覆盖上下文窗口
     # max_output_tokens: 8192    # 可选，最大输出 token
 
-permission_mode: default          # default | accept-all | plan
+permission_mode: default          # default | acceptEdits | plan | bypassPermissions

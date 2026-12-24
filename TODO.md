@@ -1,0 +1,28 @@
+# TODO — GoCLI 开发计划与当前进度
+
+基于当前仓库代码状态与 Git 历史整理，用于跟踪近期整理项与后续演进方向。
+
+## 当前进度
+
+- [x] 项目由 Johnny Code 重构为 GoCLI，module 统一为 `gocli`，入口为 `cmd/gocli/`
+- [x] 拆分 `internal/tui/tui.go` 为模块化文件（渲染、输入、流式、弹窗、命令、会话恢复/回退等）
+- [x] 多模型支持（`anthropic`、`openai`、`openai-compat`）与上下文窗口自动解析
+- [x] 权限系统（`default`、`acceptEdits`、`plan`、`bypassPermissions`）、路径沙箱与危险命令检测
+- [x] 子代理系统、技能系统（含内置 `backend-interview`、`commit`、`test`）、MCP 客户端、记忆系统、Git worktree 隔离、团队协作基础能力
+- [x] 项目基础文档体系搭建（`AGENTS.md`、`CHANGELOG.md`、`TODO.md`、`docs/`）
+
+## 进行中 / 近期清理项
+
+- [ ] 审查并提交当前未提交的 TUI 改动（`internal/tui/render.go`、`resume.go`、`tui.go`、`view.go`）
+- [x] 清理仓库中遗留的测试输出目录：`internal/agent/-p/` 与 `internal/agent/notebook环境变量/`（后续仍需留意对应测试是否使用了 `t.TempDir()`）
+- [x] 校正 `README.md` 与 `config.example.yaml` 中的 `permission_mode` 取值说明（`default | acceptEdits | plan | bypassPermissions`）
+- [x] 从 `.gitignore` 移除 `docs/` 规则，将项目技术文档纳入版本管理
+- [ ] 确认 `README.md` 中仓库克隆地址是否需要从旧地址（`Johnny-Code.git`）更新
+
+## 后续规划
+
+- [ ] 补充端到端/集成测试，并建立 CI 工作流（如 GitHub Actions 执行 `go test ./...` 与 `go vet ./...`）
+- [ ] 打第一个 GoCLI 正式版本 Git Tag（如 `v0.2.0` 或 `v1.0.0`）并完善发布构建（`goreleaser` 或跨平台构建脚本）
+- [ ] 完善 `internal/teams` 文档与跨平台说明（`in-process` / `tmux` 后端行为差异与 Windows 兼容性）
+- [ ] 补充核心子系统的单元测试覆盖（重点关注 `internal/tui/`、工具权限交互与 `internal/agent/`）
+- [ ] 优化 `internal/mcp/mcp.go` 中的版本号硬编码（当前为 `Version: "0.1.0"`），支持通过 `-ldflags` 注入构建版本

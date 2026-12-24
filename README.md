@@ -38,7 +38,7 @@ providers:
     model: claude-sonnet-4-6
     api_key: sk-xxx              # 你的 API Key
 
-permission_mode: default         # default | accept-all | plan
+permission_mode: default         # default | acceptEdits | plan | bypassPermissions
 ```
 
 **`config.yaml` 已被 .gitignore 忽略，不会提交到仓库。**
