@@ -13,11 +13,11 @@
 
 ## 进行中 / 近期清理项
 
-- [ ] 审查并提交当前未提交的 TUI 改动（`internal/tui/render.go`、`resume.go`、`tui.go`、`view.go`）
+- [x] 审查并提交当前未提交的 TUI 改动（`internal/tui/render.go`、`resume.go`、`tui.go`、`view.go`），已完成并提交为 `fc3a956`
 - [x] 清理仓库中遗留的测试输出目录：`internal/agent/-p/` 与 `internal/agent/notebook环境变量/`（后续仍需留意对应测试是否使用了 `t.TempDir()`）
 - [x] 校正 `README.md` 与 `config.example.yaml` 中的 `permission_mode` 取值说明（`default | acceptEdits | plan | bypassPermissions`）
 - [x] 从 `.gitignore` 移除 `docs/` 规则，将项目技术文档纳入版本管理
-- [ ] 确认 `README.md` 中仓库克隆地址是否需要从旧地址（`Johnny-Code.git`）更新
+- [x] 确认 `README.md` 中仓库克隆地址是否需要从旧地址（`Johnny-Code.git`）更新，已更新为当前仓库地址
 
 ## 后续规划
 

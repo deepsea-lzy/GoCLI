@@ -13,7 +13,7 @@
 
 ```bash
 # 1. 克隆项目
-git clone git@github.com:Johnny-Cheung/Johnny-Code.git GoCLI
+git clone https://github.com/deepsea-lzy/GoCLI.git GoCLI
 cd "GoCLI"
 
 # 2. 配置 API
