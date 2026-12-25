@@ -39,7 +39,8 @@ go build ./cmd/gocli/
 ```
 
 > **提示**：
-> - `internal/agent/agent_live_test.go` 为在线联调测试，如无 API 环境需注意其跳过条件。
+> - live 测试（`internal/agent/agent_live_test.go`、`internal/mcp/mcp_test.go`）默认跳过；需要真实 API 或外部 MCP Server 时设置 `GOCLI_LIVE_TESTS=1` 运行。
+> - CI 工作流位于 `.github/workflows/ci.yml`，在 Ubuntu 与 Windows 上执行 `go vet ./...` 与 `go test ./...`。
 > - 编写测试时务必使用 `t.TempDir()` 存放临时文件，避免污染工作区。
 
 ## 4. 常见扩展开发流程

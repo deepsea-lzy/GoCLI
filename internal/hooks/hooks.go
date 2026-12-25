@@ -12,11 +12,11 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 	"sync"
 	"time"
 )
-
 
 const defaultHookTimeout = 10 * time.Minute
 
@@ -62,10 +62,7 @@ type Hook struct {
 	Reject    bool      `yaml:"reject"`
 	Once      bool      `yaml:"once"`
 	Async     bool      `yaml:"async"`
-	
-	
-	
-	
+
 	OnError string `yaml:"on_error"`
 }
 
@@ -89,18 +86,14 @@ type Engine struct {
 	mu            sync.Mutex
 	hooks         []Hook
 	notifications []HookResult
-	fired         map[string]bool 
-	
-	
+	fired         map[string]bool
+
 	AgentRunner func(prompt string, ctx HookContext) (string, error)
 }
 
 func NewEngine() *Engine {
 	return &Engine{fired: make(map[string]bool)}
 }
-
-
-
 
 var validEventNames = map[EventName]bool{
 	EventSessionStart: true,
@@ -113,14 +106,6 @@ var validEventNames = map[EventName]bool{
 	EventPostToolUse:  true,
 	EventShutdown:     true,
 }
-
-
-
-
-
-
-
-
 
 func Validate(hooks []Hook) error {
 	var errs []error
@@ -202,8 +187,6 @@ func (e *Engine) RunHooks(ctx HookContext) []HookResult {
 	return results
 }
 
-
-
 func (e *Engine) RunPreToolHooks(ctx HookContext) (bool, string) {
 	for _, h := range e.snapshotHooks() {
 		if h.Event != EventPreToolUse {
@@ -214,7 +197,7 @@ func (e *Engine) RunPreToolHooks(ctx HookContext) (bool, string) {
 		}
 		result := e.executeAction(h, ctx)
 		e.recordNotification(result)
-		
+
 		if h.Reject || (!result.Success && h.OnError == "reject") {
 			msg := result.Output
 			if msg == "" {
@@ -265,21 +248,12 @@ func (e *Engine) DrainNotifications() []HookResult {
 	return n
 }
 
-
-
-
-
-
-
-
 func evaluateCondition(condition string, ctx HookContext) bool {
 	condition = strings.TrimSpace(condition)
 	if condition == "" {
 		return true
 	}
-	
-	
-	
+
 	if tokens := splitComposite(condition); len(tokens) > 1 {
 		result := evaluateCondition(tokens[0].expr, ctx)
 		for i := 1; i < len(tokens); i++ {
@@ -301,7 +275,7 @@ func evaluateCondition(condition string, ctx HookContext) bool {
 }
 
 type compToken struct {
-	op   string 
+	op   string
 	expr string
 }
 
@@ -320,7 +294,7 @@ func splitComposite(s string) []compToken {
 	}
 	out = append(out, compToken{op: cur, expr: strings.TrimSpace(s[start:])})
 	if len(out) == 1 {
-		
+
 		return nil
 	}
 	return out
@@ -347,7 +321,7 @@ func evaluateLeaf(condition string, ctx HookContext) bool {
 			}
 		}
 	}
-	
+
 	return resolveVar(condition, ctx) != ""
 }
 
@@ -397,9 +371,6 @@ func (e *Engine) executeAction(h Hook, ctx HookContext) HookResult {
 	}
 }
 
-
-
-
 func (e *Engine) runAgent(h Hook, ctx HookContext) HookResult {
 	if e.AgentRunner == nil {
 		return HookResult{
@@ -428,7 +399,7 @@ func runCommand(h Hook, ctx HookContext) HookResult {
 	execCtx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 
-	cmd := exec.CommandContext(execCtx, "bash", "-c", h.Action.Command)
+	cmd := hookShellCommand(execCtx, h.Action.Command)
 	cmd.Env = append(cmd.Environ(),
 		"GOCLI_EVENT="+string(ctx.EventName),
 		"GOCLI_TOOL="+ctx.ToolName,
@@ -444,10 +415,6 @@ func runCommand(h Hook, ctx HookContext) HookResult {
 	}
 	output = strings.TrimSpace(output)
 
-	
-	
-	
-	
 	if execCtx.Err() == context.DeadlineExceeded {
 		msg := fmt.Sprintf("command timed out after %s", timeout)
 		if output != "" {
@@ -466,6 +433,13 @@ func runCommand(h Hook, ctx HookContext) HookResult {
 		Success: err == nil,
 		Reject:  h.Reject,
 	}
+}
+
+func hookShellCommand(ctx context.Context, command string) *exec.Cmd {
+	if runtime.GOOS == "windows" {
+		return exec.CommandContext(ctx, "cmd.exe", "/d", "/s", "/c", command)
+	}
+	return exec.CommandContext(ctx, "bash", "-c", command)
 }
 
 func runHTTP(h Hook, ctx HookContext) HookResult {

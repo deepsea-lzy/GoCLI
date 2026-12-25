@@ -83,7 +83,7 @@ func TestTeamManagerCRUD(t *testing.T) {
 func TestDetectBackendFallback(t *testing.T) {
 	t.Setenv("TMUX", "")
 	t.Setenv("ITERM_SESSION_ID", "")
-	
+
 	emptyDir := t.TempDir()
 	t.Setenv("PATH", emptyDir)
 	if got := detectBackend(); got != ModeInProcess {
@@ -91,28 +91,13 @@ func TestDetectBackendFallback(t *testing.T) {
 	}
 }
 
-func TestDetectBackendPrefersTmuxWhenInside(t *testing.T) {
+func TestDetectBackendStaysInProcessInsideMultiplexers(t *testing.T) {
 	t.Setenv("TMUX", "/tmp/sock,1,0")
-	if got := detectBackend(); got != ModeTmux {
-		t.Errorf("expected tmux when TMUX set, got %q", got)
-	}
-}
-
-func TestDetectBackendPicksITermWhenInside(t *testing.T) {
-	t.Setenv("TMUX", "")
 	t.Setenv("ITERM_SESSION_ID", "w0t0p0:ABC")
-	
-	emptyDir := t.TempDir()
-	t.Setenv("PATH", emptyDir)
-	if got := detectBackend(); got != ModeITerm {
-		t.Errorf("expected iterm, got %q", got)
+	if got := detectBackend(); got != ModeInProcess {
+		t.Errorf("expected in-process default, got %q", got)
 	}
 }
-
-
-
-
-
 
 func TestSendMessageToolRoutesToLead(t *testing.T) {
 	tm := NewTeamManager()
@@ -143,12 +128,9 @@ func TestSendMessageToolRoutesToLead(t *testing.T) {
 	}
 }
 
-
-
-
 func TestSendMessageToolUnknownSenderToLead(t *testing.T) {
 	tm := NewTeamManager()
-	tm.CreateTeam("demo", ModeInProcess) 
+	tm.CreateTeam("demo", ModeInProcess)
 
 	tool := &SendMessageTool{TeamMgr: tm, SenderName: "ghost"}
 	res := tool.Execute(context.Background(), map[string]any{

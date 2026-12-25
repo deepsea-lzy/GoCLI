@@ -9,34 +9,34 @@ import (
 
 func TestGetAutoMemPath(t *testing.T) {
 	t.Setenv("GOCLI_REMOTE_MEMORY_DIR", "")
-	root := "/tmp/foo/project"
+	root := t.TempDir()
 	path := GetAutoMemPath(root)
-	if !strings.HasSuffix(path, "/.gocli/memory/") {
-		t.Errorf("expected suffix /.gocli/memory/, got: %s", path)
-	}
-	if !strings.HasPrefix(path, root) {
-		t.Errorf("expected path under project root %s, got: %s", root, path)
+	want := filepath.Join(root, ".gocli", "memory") + string(filepath.Separator)
+	if path != want {
+		t.Errorf("expected %s, got: %s", want, path)
 	}
 }
 
 func TestGetAutoMemPathRespectsOverride(t *testing.T) {
-	t.Setenv("GOCLI_REMOTE_MEMORY_DIR", "/custom/memdir")
+	override := t.TempDir()
+	t.Setenv("GOCLI_REMOTE_MEMORY_DIR", override)
 	path := GetAutoMemPath("/tmp/anything")
-	if path != "/custom/memdir/" {
+	if path != override+string(filepath.Separator) {
 		t.Errorf("override not honored: %s", path)
 	}
 }
 
 func TestIsAutoMemPath(t *testing.T) {
 	t.Setenv("GOCLI_REMOTE_MEMORY_DIR", "")
-	root := "/tmp/p"
+	root := t.TempDir()
 	dir := GetAutoMemPath(root)
+	other := filepath.Join(t.TempDir(), "other", "foo.md")
 	cases := map[string]bool{
-		dir + "MEMORY.md":           true,
-		dir + "foo.md":               true,
-		dir + "sub/foo.md":           true,
-		"/tmp/p/.gocli/memoryx":    false,
-		"/other/path/foo.md":         false,
+		filepath.Join(dir, "MEMORY.md"):          true,
+		filepath.Join(dir, "foo.md"):             true,
+		filepath.Join(dir, "sub", "foo.md"):      true,
+		filepath.Join(root, ".gocli", "memoryx"): false,
+		other:                                    false,
 	}
 	for path, want := range cases {
 		if got := IsAutoMemPath(path, root); got != want {

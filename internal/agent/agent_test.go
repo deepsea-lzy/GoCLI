@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -600,11 +601,15 @@ The full path should be .gocli/skills/<skill-name>/SKILL.md.
 				t.Errorf("expected user to mention git, got: %s", last.Content)
 			}
 
+			mkdirCmd := fmt.Sprintf("mkdir -p \"%s\"", newSkillDir)
+			if runtime.GOOS == "windows" {
+				mkdirCmd = fmt.Sprintf("mkdir \"%s\"", newSkillDir)
+			}
 			return []llm.StreamEvent{
 				llm.TextDelta{Text: "I'll create a git-helper skill for you."},
 				llm.ToolCallStart{ToolName: "Bash", ToolID: "b1"},
 				llm.ToolCallComplete{ToolID: "b1", ToolName: "Bash", Arguments: map[string]any{
-					"command": fmt.Sprintf("mkdir -p %s", newSkillDir),
+					"command": mkdirCmd,
 				}},
 				llm.StreamEnd{StopReason: "tool_use"},
 			}

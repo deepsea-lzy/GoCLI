@@ -17,12 +17,11 @@ import (
 	"gocli/internal/tools"
 )
 
-
-
-
-
 func loadRealConfig(t *testing.T) *config.ProviderConfig {
 	t.Helper()
+	if os.Getenv("GOCLI_LIVE_TESTS") != "1" {
+		t.Skip("live tests disabled; set GOCLI_LIVE_TESTS=1 to enable")
+	}
 	wd, _ := os.Getwd()
 	for {
 		if _, err := os.Stat(filepath.Join(wd, "config.yaml")); err == nil {
@@ -69,8 +68,6 @@ func loadRealSkills(t *testing.T) (*skills.Catalog, string) {
 	return catalog, skillsDir
 }
 
-
-
 func liveRound(t *testing.T, ag *Agent, conv *conversation.Manager, userMsg string) (string, []AgentEvent) {
 	t.Helper()
 	t.Logf(">>> USER: %s", truncate(userMsg, 200))
@@ -93,7 +90,7 @@ func liveRound(t *testing.T, ag *Agent, conv *conversation.Manager, userMsg stri
 		case StreamText:
 			textParts = append(textParts, e.Text)
 		case ThinkingText:
-			
+
 		case ToolUseEvent:
 			if e.Args != nil {
 				t.Logf("    [TOOL CALL] %s(%s)", e.ToolName, truncateArgs(e.Args))
@@ -160,18 +157,15 @@ func TestLiveFrontendDesignSkill(t *testing.T) {
 	ag.WorkDir = workDir
 	conv := conversation.NewManager()
 
-	
 	skillPrompt := skill.PromptBody + "\n\n## User Request\n\nCreate a login page with email and password fields. " +
 		"Use modern CSS, responsive design, and include aria-label attributes for accessibility. " +
 		"Save it to " + filepath.Join(workDir, "login.html") + ". " +
 		"Write the file directly."
 	text1, _ := liveRound(t, ag, conv, skillPrompt)
 
-	
-	
 	loginFile := filepath.Join(workDir, "login.html")
 	if _, err := os.Stat(loginFile); os.IsNotExist(err) {
-		
+
 		if strings.Contains(strings.ToLower(text1), "?") || !fileExistsInDir(workDir) {
 			text2, _ := liveRound(t, ag, conv,
 				"Yes, please create a simple clean login page. Save it to "+loginFile+". Use modern CSS, make it responsive, include aria labels for accessibility.")
@@ -179,9 +173,8 @@ func TestLiveFrontendDesignSkill(t *testing.T) {
 		}
 	}
 
-	
 	if _, err := os.Stat(loginFile); os.IsNotExist(err) {
-		
+
 		files := listFiles(workDir)
 		if len(files) == 0 {
 			text3, _ := liveRound(t, ag, conv,
@@ -192,7 +185,6 @@ func TestLiveFrontendDesignSkill(t *testing.T) {
 		}
 	}
 
-	
 	files := listFiles(workDir)
 	t.Logf("Files in workDir: %v", files)
 
@@ -200,7 +192,6 @@ func TestLiveFrontendDesignSkill(t *testing.T) {
 		t.Fatal("Agent did not create any files")
 	}
 
-	
 	var htmlContent string
 	for _, f := range files {
 		if strings.HasSuffix(f, ".html") {
@@ -217,14 +208,13 @@ func TestLiveFrontendDesignSkill(t *testing.T) {
 		t.Fatal("No HTML file was created by the agent")
 	}
 
-	
 	checks := map[string]string{
-		"<html":     "valid HTML",
-		"<form":     "has a form",
-		"email":     "has email field",
-		"password":  "has password field",
-		"<button":   "has submit button",
-		"<style":    "has CSS styling",
+		"<html":    "valid HTML",
+		"<form":    "has a form",
+		"email":    "has email field",
+		"password": "has password field",
+		"<button":  "has submit button",
+		"<style":   "has CSS styling",
 	}
 	passed := 0
 	for substr, desc := range checks {
@@ -240,7 +230,6 @@ func TestLiveFrontendDesignSkill(t *testing.T) {
 		t.Errorf("Too few content checks passed (%d/%d), output quality too low", passed, len(checks))
 	}
 
-	
 	msgs := conv.GetMessages()
 	t.Logf("\n=== Conversation Summary (%d messages) ===", len(msgs))
 	for i, m := range msgs {
@@ -269,7 +258,6 @@ func TestLiveSkillCreatorOutputPath(t *testing.T) {
 		t.Skip("skill-creator skill not installed")
 	}
 
-	
 	workDir := t.TempDir()
 	testSkillsDir := filepath.Join(workDir, ".gocli", "skills")
 	os.MkdirAll(testSkillsDir, 0o755)
@@ -285,7 +273,6 @@ func TestLiveSkillCreatorOutputPath(t *testing.T) {
 	ag.WorkDir = workDir
 	conv := conversation.NewManager()
 
-	
 	prompt := skill.PromptBody + "\n\n## User Request\n\n" +
 		"Create a simple skill called 'hello-world' that greets the user. " +
 		"Just write the SKILL.md file directly, no evals needed. " +
@@ -295,7 +282,6 @@ func TestLiveSkillCreatorOutputPath(t *testing.T) {
 	expectedDir := filepath.Join(testSkillsDir, "hello-world")
 	expectedFile := filepath.Join(expectedDir, "SKILL.md")
 
-	
 	if _, err := os.Stat(expectedFile); os.IsNotExist(err) {
 		liveRound(t, ag, conv,
 			"Just create a minimal SKILL.md with frontmatter (name: hello-world, description: greet the user) "+
@@ -303,15 +289,13 @@ func TestLiveSkillCreatorOutputPath(t *testing.T) {
 				"Write it to "+expectedFile+". No tests, no evals, just the file.")
 	}
 
-	
 	if _, err := os.Stat(expectedFile); os.IsNotExist(err) {
 		liveRound(t, ag, conv,
 			"Please write the file now to "+expectedFile)
 	}
 
-	
 	if _, err := os.Stat(expectedFile); os.IsNotExist(err) {
-		
+
 		allFiles := listFilesRecursive(workDir)
 		t.Logf("All files in workDir: %v", allFiles)
 
@@ -330,7 +314,6 @@ func TestLiveSkillCreatorOutputPath(t *testing.T) {
 
 	t.Logf("Skill file created at correct path: %s", expectedFile)
 
-	
 	content, _ := os.ReadFile(expectedFile)
 	t.Logf("SKILL.md content:\n%s", string(content))
 
@@ -363,15 +346,12 @@ func TestLiveSimpleChat(t *testing.T) {
 	ag := New(client, reg, providerCfg.Protocol)
 	conv := conversation.NewManager()
 
-	
 	text, _ := liveRound(t, ag, conv, "Reply with exactly: GOCLI_OK")
 
 	if !strings.Contains(text, "GOCLI_OK") {
 		t.Errorf("expected GOCLI_OK in response, got: %s", truncate(text, 200))
 	}
 }
-
-
 
 func fileExistsInDir(dir string) bool {
 	entries, _ := os.ReadDir(dir)

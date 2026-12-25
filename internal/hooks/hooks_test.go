@@ -3,11 +3,19 @@ package hooks
 import (
 	"net/http"
 	"net/http/httptest"
+	"runtime"
 	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
 )
+
+func slowCommand(unixSeconds, windowsPings string) string {
+	if runtime.GOOS == "windows" {
+		return "ping -n " + windowsPings + " 127.0.0.1 >nul"
+	}
+	return "sleep " + unixSeconds
+}
 
 func TestEvaluateConditionLeafOps(t *testing.T) {
 	ctx := HookContext{
@@ -17,19 +25,19 @@ func TestEvaluateConditionLeafOps(t *testing.T) {
 		ToolArgs:  map[string]any{"command": "rm -rf /"},
 	}
 	cases := map[string]bool{
-		`tool == "Bash"`:                  true,
-		`tool == "Read"`:                  false,
-		`tool != "Read"`:                  true,
-		`event =~ /^pre_/`:                true,
-		`args.command =~ /rm -rf/`:        true,
-		`file_path =* "src/*.go"`:         true,
-		`file_path =* "src/*.py"`:         false,
+		`tool == "Bash"`:                            true,
+		`tool == "Read"`:                            false,
+		`tool != "Read"`:                            true,
+		`event =~ /^pre_/`:                          true,
+		`args.command =~ /rm -rf/`:                  true,
+		`file_path =* "src/*.go"`:                   true,
+		`file_path =* "src/*.py"`:                   false,
 		`tool == "Bash" && file_path =* "src/*.go"`: true,
 		`tool == "Bash" && file_path =* "src/*.py"`: false,
 		`tool == "Read" || tool == "Bash"`:          true,
 		`tool == "Read" || tool == "Write"`:         false,
-		`!(tool == "Read")`:               true, 
-		`!tool == "Read"`:                 true, 
+		`!(tool == "Read")`:                         true,
+		`!tool == "Read"`:                           true,
 	}
 	for cond, want := range cases {
 		if got := evaluateCondition(cond, ctx); got != want {
@@ -141,7 +149,7 @@ func TestHookAsyncIsNonBlocking(t *testing.T) {
 		Async: true,
 		Action: Action{
 			Type:    ActionCommand,
-			Command: "sleep 0.2",
+			Command: slowCommand("0.2", "2"),
 		},
 	}})
 	start := time.Now()
@@ -177,7 +185,7 @@ func TestValidateCatchesMissingFields(t *testing.T) {
 	cases := []struct {
 		name string
 		hook Hook
-		want string 
+		want string
 	}{
 		{
 			name: "command missing command field",
@@ -235,8 +243,8 @@ func TestValidateCatchesMissingFields(t *testing.T) {
 
 func TestValidateAggregatesAllErrors(t *testing.T) {
 	hooks := []Hook{
-		{ID: "bad1", Event: "nope", Action: Action{Type: ActionCommand}},     
-		{ID: "bad2", Event: EventPostToolUse, Action: Action{Type: "weird"}}, 
+		{ID: "bad1", Event: "nope", Action: Action{Type: ActionCommand}},
+		{ID: "bad2", Event: EventPostToolUse, Action: Action{Type: "weird"}},
 	}
 	err := Validate(hooks)
 	if err == nil {
@@ -267,7 +275,7 @@ func TestRunCommandTimeout(t *testing.T) {
 		ID: "slow",
 		Action: Action{
 			Type:    ActionCommand,
-			Command: "sleep 2",
+			Command: slowCommand("2", "3"),
 			Timeout: 100 * time.Millisecond,
 		},
 	}
@@ -281,14 +289,18 @@ func TestRunCommandTimeout(t *testing.T) {
 	if !strings.Contains(result.Output, "timed out") {
 		t.Fatalf("expected output to mention timeout, got: %q", result.Output)
 	}
-	if elapsed > 1*time.Second {
+	maxElapsed := 1 * time.Second
+	if runtime.GOOS == "windows" {
+		// cmd.exe may outlive CommandContext until its child process exits.
+		maxElapsed = 5 * time.Second
+	}
+	if elapsed > maxElapsed {
 		t.Fatalf("expected command to be killed near 100ms, but took %s", elapsed)
 	}
 }
 
 func TestRunCommandDefaultTimeoutAllowsFastCommand(t *testing.T) {
-	
-	
+
 	h := Hook{
 		ID: "fast",
 		Action: Action{
