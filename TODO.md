@@ -31,4 +31,5 @@
 - [x] 补充 `internal/config` 与 `internal/mcp` 离线单元测试（配置加载/分层合并/校验/密钥与 token 解析，MCP 配置辅助、请求头注入、内存协议客户端与工具包装器）
 - [x] 补充 `internal/commands` 离线单元测试（注册表冲突检测/别名/补全/列表、命令解析，`help`/`mcp`/`status`/`memory`/`session`/`permission`/`skills`/`review` 处理器）
 - [x] 补充 `internal/tools` 离线单元测试（`FileStateCache`、`EditFile`/`WriteFile` 读写与覆盖保护、`Grep` 过滤/正则错误/路径校验）
+- [x] 补充 `internal/teams` 离线单元测试（`SendMessage`/`TeamCreate`/`TeamDelete` 工具、进度跟踪与活动描述、成员生命周期、消息注入与协调工具过滤）
 - [x] 优化 `internal/mcp/mcp.go` 中的版本号硬编码，引入 `internal/version` 包，支持通过 `-ldflags -X gocli/internal/version.Version=v0.2.0` 注入构建版本
