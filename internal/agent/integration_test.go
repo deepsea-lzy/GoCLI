@@ -213,3 +213,54 @@ func TestAgentIntegrationPreToolHookBlocksWrite(t *testing.T) {
 		t.Fatalf("target file should not be created, stat err = %v", err)
 	}
 }
+
+func TestAgentIntegrationPermissionDenyReturnsToolError(t *testing.T) {
+	workDir := t.TempDir()
+	target := filepath.Join(workDir, "denied.txt")
+
+	client := &dynamicMock{handlers: []func([]conversation.Message) []llm.StreamEvent{
+		func([]conversation.Message) []llm.StreamEvent {
+			return []llm.StreamEvent{
+				llm.ToolCallStart{ToolName: "WriteFile", ToolID: "w1"},
+				llm.ToolCallComplete{ToolID: "w1", ToolName: "WriteFile", Arguments: map[string]any{
+					"file_path": target,
+					"content":   "should be denied",
+				}},
+				llm.StreamEnd{StopReason: "tool_use"},
+			}
+		},
+		func([]conversation.Message) []llm.StreamEvent {
+			return []llm.StreamEvent{
+				llm.TextDelta{Text: "denied by user"},
+				llm.StreamEnd{StopReason: "end_turn"},
+			}
+		},
+	}}
+
+	dt := tools.CreateDefaultTools()
+	ag := New(client, dt.Registry, "anthropic")
+	ag.WorkDir = workDir
+	ag.Checker = permissions.NewChecker(
+		permissions.NewPathSandbox(workDir),
+		&permissions.RuleEngine{},
+		permissions.ModeDefault,
+	)
+
+	conv := conversation.NewManager()
+	conv.AddUserMessage("write file")
+	var events []AgentEvent
+	for ev := range ag.Run(context.Background(), conv) {
+		if perm, ok := ev.(PermissionRequestEvent); ok {
+			perm.ResponseCh <- PermDeny
+			continue
+		}
+		events = append(events, ev)
+	}
+	results := getToolResults(events)
+	if len(results) != 1 || !results[0].IsError || !strings.Contains(results[0].Output, "Permission denied by user") {
+		t.Fatalf("expected user denial tool error, got %+v", results)
+	}
+	if _, err := os.Stat(target); !os.IsNotExist(err) {
+		t.Fatalf("target file should not be created, stat err = %v", err)
+	}
+}

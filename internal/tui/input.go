@@ -122,7 +122,7 @@ func (m Model) handleChat(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		return m, nil
 	}
 
-	if msg.String() == "escape" && m.streaming && m.agentCh != nil && m.cancelStream != nil {
+	if msg.String() == "esc" && m.streaming && m.agentCh != nil && m.cancelStream != nil {
 		if m.taskMgr != nil {
 			taskID := m.taskMgr.AdoptRunning("manual-background", m.agentCh, m.cancelStream)
 			m.chatMessages = append(m.chatMessages, chatMessage{
@@ -169,7 +169,7 @@ func (m Model) handleChat(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 				m.atCursor = 0
 			}
 			return m, nil
-		case "escape":
+		case "esc":
 			m.atMenuOpen = false
 			m.atMatches = nil
 			m.atCursor = 0
@@ -200,7 +200,7 @@ func (m Model) handleChat(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 				return m.executeCommand(selected.Name, "")
 			}
 			return m, nil
-		case "escape":
+		case "esc":
 			m.slashMenuOpen = false
 			m.slashMatches = nil
 			m.slashCursor = 0

@@ -113,7 +113,7 @@ func (m Model) doResumeSession(wd, targetID string, sessions []session.SessionIn
 
 func (m Model) handleResumeKeys(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	switch msg.String() {
-	case "escape":
+	case "esc":
 		m.state = stateChat
 		m.textarea.Focus()
 		return m, nil

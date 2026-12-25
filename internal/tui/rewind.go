@@ -128,7 +128,7 @@ func (m Model) handleRewindKeys(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 
 func (m Model) handleRewindPhase0(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	switch msg.String() {
-	case "escape":
+	case "esc":
 		m.rewindDialog = false
 		m.textarea.Focus()
 		m.updateViewport()
@@ -158,7 +158,7 @@ func (m Model) handleRewindPhase0(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 
 func (m Model) handleRewindPhase1(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	switch msg.String() {
-	case "escape":
+	case "esc":
 		m.rewindPhase = 0
 		m.updateViewport()
 		return m, nil

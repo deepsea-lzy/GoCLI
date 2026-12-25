@@ -7,6 +7,12 @@
 ### Changed
 - 完善 `internal/teams` 文档与跨平台说明：明确默认 `in-process` 后端行为，`tmux` / iTerm2 为可选子进程后端及 Windows 兼容限制。
 
+### Added
+- 补充核心子系统单元测试：`internal/tui/tui_test.go` 覆盖权限模式循环、权限弹窗交互、工具标题、@文件引用展开、历史导航与会话筛选；`internal/agent/integration_test.go` 增加用户拒绝权限时的工具错误与文件未写入断言。
+
+### Fixed
+- 修复 `internal/tui/` 中 Esc 键判断与 Bubble Tea 键名不一致的问题（`escape` → `esc`），权限确认、会话恢复等弹窗按 Esc 可正常关闭。
+
 ## [0.2.0] - 2026-12-25
 
 ### Changed

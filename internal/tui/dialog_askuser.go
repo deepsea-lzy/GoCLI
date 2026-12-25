@@ -38,7 +38,7 @@ func (m Model) handleAskUserDialog(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 				return m.submitAllAnswers()
 			}
 			return m.cancelAskUser()
-		case "escape":
+		case "esc":
 			return m.cancelAskUser()
 		}
 		return m, nil
@@ -108,7 +108,7 @@ func (m Model) handleAskUserDialog(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			m.updateViewport()
 		}
 		return m, nil
-	case "escape":
+	case "esc":
 		return m.cancelAskUser()
 	default:
 		if cursor == len(q.Options) && len(msg.Runes) > 0 {

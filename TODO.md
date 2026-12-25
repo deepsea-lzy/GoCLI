@@ -24,5 +24,5 @@
 - [x] 补充端到端/集成测试（`internal/agent/integration_test.go`），并建立 CI 工作流（`.github/workflows/ci.yml`，Ubuntu + Windows 执行 `go vet ./...` 与 `go test ./...`）
 - [x] 打第一个 GoCLI 正式版本 Git Tag（`v0.2.0`）并完善发布构建（`.goreleaser.yaml` + `.github/workflows/release.yml`）
 - [x] 完善 `internal/teams` 文档与跨平台说明（默认 `in-process`；`tmux`/iTerm2 为可选子进程后端，Windows 原生使用 `in-process`）
-- [ ] 补充核心子系统的单元测试覆盖（重点关注 `internal/tui/`、工具权限交互与 `internal/agent/`）
+- [x] 补充核心子系统的单元测试覆盖（`internal/tui/tui_test.go` 权限模式/权限弹窗/历史与恢复筛选，`internal/agent/integration_test.go` 权限确认、拒绝、沙箱与 Hooks 拦截）
 - [x] 优化 `internal/mcp/mcp.go` 中的版本号硬编码，引入 `internal/version` 包，支持通过 `-ldflags -X gocli/internal/version.Version=v0.2.0` 注入构建版本

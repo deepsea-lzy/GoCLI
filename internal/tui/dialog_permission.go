@@ -42,7 +42,7 @@ func (m Model) handlePermDialog(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.permCursor = 0
 		m.updateViewport()
 		return m, m.listenForAgentEvents()
-	case "escape":
+	case "esc":
 		m.permRespCh <- agent.PermDeny
 		m.permDialog = false
 		m.permCursor = 0
@@ -76,7 +76,7 @@ func (m Model) handlePlanApproval(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			return m.sendPlanFeedback(m.planApprovalInput, true)
 		}
 		return m, nil
-	case "escape":
+	case "esc":
 		m.planApprovalDialog = false
 		m.updateViewport()
 		return m, nil
