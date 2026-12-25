@@ -6,11 +6,13 @@
 
 ### Changed
 - 完善 `internal/teams` 文档与跨平台说明：明确默认 `in-process` 后端行为，`tmux` / iTerm2 为可选子进程后端及 Windows 兼容限制。
+- 将 `internal/tui/render.go` 的 `strings.Title` 替换为 `cases.Title`，消除 Go 弃用用法，并将 `golang.org/x/text` 调整为直接依赖。
 
 ### Added
 - 补充核心子系统单元测试：`internal/tui/tui_test.go` 覆盖权限模式循环、权限弹窗交互、工具标题、@文件引用展开、历史导航与会话筛选；`internal/agent/integration_test.go` 增加用户拒绝权限时的工具错误与文件未写入断言。
 - 新增 `internal/filehistory` 与 `internal/todo` 单元测试：覆盖编辑备份、快照生成与裁剪、回滚恢复/缺备份删除、持久化，以及任务创建、查询、更新、删除、内部任务过滤、依赖去重、元数据合并与工具层执行。
 - 新增 `internal/conversation`、`internal/planfile`、`internal/prompt` 单元测试：覆盖对话消息追加/截断/长期记忆注入、计划文件创建保存读取与重置、系统提示词分段排序/环境检测/计划模式提醒。
+- 新增 `internal/version` 与 TUI 子代理标题渲染测试，覆盖默认版本号非空与 Agent 类型标题化显示。
 
 ### Fixed
 - 修复 `internal/tui/` 中 Esc 键判断与 Bubble Tea 键名不一致的问题（`escape` → `esc`），权限确认、会话恢复等弹窗按 Esc 可正常关闭。

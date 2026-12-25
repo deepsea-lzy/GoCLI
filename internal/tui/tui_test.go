@@ -247,3 +247,21 @@ func TestRenderBannerContainsVersion(t *testing.T) {
 		t.Errorf("banner missing version label: %q", banner)
 	}
 }
+
+func TestRenderSubAgentBlockTitleCasesAgentType(t *testing.T) {
+	cases := []struct {
+		agentType string
+		want      string
+	}{
+		{"explore", "Explore"},
+		{"general-purpose", "General-Purpose"},
+		{"", "Agent"},
+	}
+	for _, tc := range cases {
+		sab := &subAgentBlock{agentType: tc.agentType, desc: "check", done: true}
+		got := renderSubAgentBlock(sab, false)
+		if !strings.Contains(got, "● "+tc.want+"(check)") {
+			t.Errorf("renderSubAgentBlock(%q) = %q, want label %q", tc.agentType, got, tc.want)
+		}
+	}
+}

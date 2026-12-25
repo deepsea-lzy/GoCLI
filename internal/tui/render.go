@@ -11,6 +11,8 @@ import (
 	"github.com/charmbracelet/glamour"
 	"github.com/charmbracelet/lipgloss"
 	"github.com/muesli/termenv"
+	"golang.org/x/text/cases"
+	"golang.org/x/text/language"
 )
 
 func renderToolBlockText(tb toolBlockInfo) string {
@@ -24,7 +26,7 @@ func renderToolBlockText(tb toolBlockInfo) string {
 func renderSubAgentBlock(sab *subAgentBlock, expanded bool) string {
 	var sb strings.Builder
 
-	agentLabel := strings.Title(sab.agentType)
+	agentLabel := cases.Title(language.Und).String(sab.agentType)
 	if agentLabel == "" {
 		agentLabel = "Agent"
 	}
