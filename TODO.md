@@ -35,3 +35,4 @@
 - [x] 补充 `internal/agents` 离线单元测试（任务管理器状态/通知/取消与后台任务采纳、fork 会话构建、定义校验、活动进度发送与 slug 生成）
 - [x] 优化 `internal/mcp/mcp.go` 中的版本号硬编码，引入 `internal/version` 包，支持通过 `-ldflags -X gocli/internal/version.Version=v0.2.0` 注入构建版本
 - [x] 补充 `internal/llm` 离线单元测试（客户端协议分派与缺失密钥、错误类型与 Anthropic/OpenAI 错误分类、Anthropic/OpenAI/兼容协议消息构建、缓存控制标记与上下文长度错误识别）
+- [x] 补充 `internal/skills` 离线单元测试（目录与 YAML 解析、正文加载与默认值、目录工具注册、`LoadSkill`/`InstallSkill`/`parse_resume` 工具、安装下载与错误路径、fork seed 与内联过滤）
