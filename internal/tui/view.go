@@ -7,6 +7,7 @@ import (
 
 	"gocli/internal/permissions"
 	"gocli/internal/teams"
+	"gocli/internal/version"
 
 	"github.com/charmbracelet/lipgloss"
 )
@@ -204,7 +205,7 @@ func (m Model) renderBanner() string {
 		"▘▘ ▝▝",
 	}
 	labels := []string{
-		"GoCLI v0.1.0",
+		"GoCLI " + version.Version,
 		m.getModelName(),
 		m.getWorkDir(),
 	}

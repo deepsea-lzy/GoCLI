@@ -13,6 +13,12 @@ go build -o gocli ./cmd/gocli/
 go build -o gocli.exe ./cmd/gocli/
 ```
 
+注入版本号构建并检查版本：
+```bash
+go build -ldflags "-X gocli/internal/version.Version=v0.2.0" -o gocli ./cmd/gocli/
+./gocli --version
+```
+
 ### 安装到 `$GOPATH/bin`
 ```bash
 go install ./cmd/gocli/
@@ -39,7 +45,22 @@ $env:GOOS="windows"; $env:GOARCH="amd64"; go build -o dist/gocli-windows-amd64.e
 Remove-Item Env:GOOS, Env:GOARCH
 ```
 
-## 3. 配置部署
+## 3. 发布构建（GoReleaser）
+
+仓库提供 `.goreleaser.yaml`，并通过 `.github/workflows/release.yml` 在推送 `v*` Tag 时自动构建 Linux / macOS / Windows（amd64 / arm64）发行包与校验文件。
+
+本地预览构建产物：
+```bash
+goreleaser release --snapshot --clean
+```
+
+创建首个正式版本：
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+## 4. 配置部署
 
 运行 GoCLI 至少需要配置一个 LLM Provider：
 
@@ -52,7 +73,7 @@ Remove-Item Env:GOOS, Env:GOARCH
 
 > **安全提醒**：不要将包含真实 `api_key` 的 `config.yaml` 或 `.gocli/config.local.yaml` 提交到 Git 仓库。
 
-## 4. 运行环境依赖
+## 5. 运行环境依赖
 
 - **必需**：支持 ANSI 颜色与 UTF-8 的终端（推荐 Windows Terminal、iTerm2、WezTerm、Alacritty 等）。
 - **可选**：
@@ -60,7 +81,7 @@ Remove-Item Env:GOOS, Env:GOARCH
   - `tmux`：使用 `tmux` 团队协作模式时必需（否则使用 `in-process` 模式）。
   - 外部 MCP Server 运行时（如 `node`/`npx`、`python`/`uvx` 等，取决于你配置的 `mcp_servers`）。
 
-## 5. 发布前检查清单
+## 6. 发布前检查清单
 
 - [ ] `go vet ./...` 无报错
 - [ ] `go test ./...` 全部通过（确认无测试遗留目录写入仓库）

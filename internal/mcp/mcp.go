@@ -14,6 +14,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"gocli/internal/tools"
+	"gocli/internal/version"
 )
 
 var nonAlphanumeric = regexp.MustCompile(`[^a-zA-Z0-9_]`)
@@ -77,7 +78,7 @@ func NewClient(config ServerConfig) *Client {
 }
 
 func (c *Client) Connect(ctx context.Context) error {
-	impl := &mcp.Implementation{Name: "gocli", Version: "0.1.0"}
+	impl := &mcp.Implementation{Name: "gocli", Version: version.Version}
 	c.sdkClient = mcp.NewClient(impl, nil)
 
 	var transport mcp.Transport

@@ -2,7 +2,7 @@
 
 本文件记录 GoCLI 项目的主要变更。历史条目基于 Git 提交记录整理。
 
-## [Unreleased]
+## [0.2.0] - 2026-12-25
 
 ### Changed
 - `internal/tui/`：持续优化渲染、会话恢复、视图与主状态管理。
@@ -10,6 +10,7 @@
 ### Added
 - 新增项目文档：`AGENTS.md`、`CHANGELOG.md`、`TODO.md`、`docs/PROJECT-SPEC.md`、`docs/ARCHITECTURE.md`、`docs/DEVELOPMENT.md`、`docs/DEPLOYMENT.md`。
 - 新增 CI 工作流 `.github/workflows/ci.yml`（Ubuntu + Windows 执行 `go vet ./...` 与 `go test ./...`）与 Agent 集成测试（文件工具往返、权限沙箱、Hooks 拦截）。
+- 新增 GoReleaser 发布配置 `.goreleaser.yaml` 与 Release 工作流 `.github/workflows/release.yml`，推送 `v*` Tag 自动构建多平台发行包。
 
 ### Refactor
 - 将项目从 Johnny Code 重构为 GoCLI（提交 `4764deb`）：
@@ -18,6 +19,7 @@
   - 拆分庞大的 `internal/tui/tui.go` 为多个职责模块：`agent.go`、`commands.go`、`dialog_askuser.go`、`dialog_permission.go`、`input.go`、`messages.go`、`render.go`、`resume.go`、`rewind.go`、`skills.go`、`stream.go`、`styles.go`、`types.go`、`verbs.go`、`view.go`。
 
 ### Improved
+- 引入 `internal/version` 包，版本号支持通过 `-ldflags -X gocli/internal/version.Version=...` 注入，TUI 启动横幅与 MCP 客户端统一读取注入值；新增 `--version` 参数。
 - 跨平台测试修复：Hooks 命令在 Windows 使用 `cmd.exe`，路径、符号链接与团队后端测试按平台适配；live 测试默认通过 `GOCLI_LIVE_TESTS=1` 显式开启。
 - 优化多 Agent 协作机制（提交 `6dbefb4`）。
 - 修复上下文压缩和权限系统模块相关问题（提交 `e93db3f`）。

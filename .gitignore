@@ -1,4 +1,5 @@
 /gocli
+dist/
 config.yaml
 *.exe
 *.dll
