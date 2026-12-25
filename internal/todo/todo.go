@@ -178,6 +178,7 @@ func (tl *TaskList) Update(id string, updates map[string]any) (*Task, []string, 
 			for _, b := range ids {
 				if !existing[b] {
 					target.Blocks = append(target.Blocks, b)
+					existing[b] = true
 				}
 			}
 			changed = append(changed, "blocks")
@@ -192,6 +193,7 @@ func (tl *TaskList) Update(id string, updates map[string]any) (*Task, []string, 
 			for _, b := range ids {
 				if !existing[b] {
 					target.BlockedBy = append(target.BlockedBy, b)
+					existing[b] = true
 				}
 			}
 			changed = append(changed, "blockedBy")

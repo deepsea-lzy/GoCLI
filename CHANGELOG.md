@@ -9,9 +9,11 @@
 
 ### Added
 - 补充核心子系统单元测试：`internal/tui/tui_test.go` 覆盖权限模式循环、权限弹窗交互、工具标题、@文件引用展开、历史导航与会话筛选；`internal/agent/integration_test.go` 增加用户拒绝权限时的工具错误与文件未写入断言。
+- 新增 `internal/filehistory` 与 `internal/todo` 单元测试：覆盖编辑备份、快照生成与裁剪、回滚恢复/缺备份删除、持久化，以及任务创建、查询、更新、删除、内部任务过滤、依赖去重、元数据合并与工具层执行。
 
 ### Fixed
 - 修复 `internal/tui/` 中 Esc 键判断与 Bubble Tea 键名不一致的问题（`escape` → `esc`），权限确认、会话恢复等弹窗按 Esc 可正常关闭。
+- 修复 `internal/todo` 中 `TaskList.Update` 单次更新里重复传入 `addBlocks` / `addBlockedBy` ID 时未去重的问题。
 
 ## [0.2.0] - 2026-12-25
 
