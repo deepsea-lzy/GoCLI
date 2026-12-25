@@ -78,7 +78,7 @@ git push origin v0.2.0
 - **必需**：支持 ANSI 颜色与 UTF-8 的终端（推荐 Windows Terminal、iTerm2、WezTerm、Alacritty 等）。
 - **可选**：
   - `git`：使用 `/review`、Git worktree 隔离、文件变更对比时必需。
-  - `tmux`：使用 `tmux` 团队协作模式时必需（否则使用 `in-process` 模式）。
+  - `tmux` / iTerm2：仅在显式使用多窗口队友子进程后端时需要。`tmux` 依赖类 Unix 环境的 tmux，iTerm2 仅 macOS；默认 `in-process` 团队模式无需这些依赖，Windows 请使用 `in-process`。
   - 外部 MCP Server 运行时（如 `node`/`npx`、`python`/`uvx` 等，取决于你配置的 `mcp_servers`）。
 
 ## 6. 发布前检查清单

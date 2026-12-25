@@ -2,6 +2,11 @@
 
 本文件记录 GoCLI 项目的主要变更。历史条目基于 Git 提交记录整理。
 
+## [Unreleased]
+
+### Changed
+- 完善 `internal/teams` 文档与跨平台说明：明确默认 `in-process` 后端行为，`tmux` / iTerm2 为可选子进程后端及 Windows 兼容限制。
+
 ## [0.2.0] - 2026-12-25
 
 ### Changed

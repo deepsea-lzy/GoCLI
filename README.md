@@ -79,7 +79,7 @@ Markdown 格式的 SOP，支持内联和 fork 两种执行模式。通过 `/技�
 技能目录结构 `~/.gocli/skills/<name>/SKILL.md`，可安装、可自定义工具。
 
 ### 团队协作
-支持多代理团队：Leader 负责协调，队友 (teammates) 并行执行任务。支持 in-process、tmux、iTerm2 三种运行模式，团队成员间可互相通信。
+支持多代理团队：Leader 负责协调，队友 (teammates) 并行执行任务。默认使用 `in-process` 后端（Windows / Linux / macOS 通用，无需终端复用器），成员间通过 `SendMessage` 与文件邮箱通信，可用 `isolation: "worktree"` 隔离工作区。`tmux` / iTerm2 子进程后端保留在 `internal/teams` 中（分别依赖类 Unix 环境的 tmux 与 macOS），当前不会自动启用。
 
 ### MCP 协议
 完整支持 Model Context Protocol，可对接 stdio 或 HTTP 类型的 MCP Server，为代理扩展外部工具能力。

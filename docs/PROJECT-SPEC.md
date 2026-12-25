@@ -29,7 +29,9 @@
 
 ### 3.3 多代理与团队协作
 - **子代理（Subagents）**：支持内置定义与自定义代理文件（YAML frontmatter + System Prompt），支持工具白/黑名单、独立模型、最大轮数、权限模式、记忆作用域和 `worktree` 隔离。
-- **团队协作（Teams）**：Leader 协调模式，支持 `in-process` 与 `tmux` 运行模式，成员通过文件邮箱（`FileMailBox`）通信，并支持 `cmd/gocli/teammate.go` 队友子进程入口。
+- **团队协作（Teams）**：Leader 协调模式，默认 `in-process` 后端，成员通过文件邮箱（`FileMailBox`）通信与 `SendMessage` 唤醒，并支持 `cmd/gocli/teammate.go` 队友子进程入口。
+  - **in-process（默认）**：队友以 goroutine 运行在当前进程，共享工具注册表与实时事件流；Windows / Linux / macOS 均可用，不依赖外部终端复用器。
+  - **tmux / iTerm2（可选）**：代码保留多窗口子进程后端（`--teammate`）；`tmux` 依赖类 Unix 环境中的 tmux，iTerm2 依赖 macOS `osascript`，Windows 原生构建默认且仅使用 `in-process`。
 
 ### 3.4 扩展机制
 - **技能系统（Skills）**：内置 `backend-interview`、`commit`、`test` 三个技能（通过 `go:embed` 嵌入），支持从目录加载自定义 `SKILL.md` 及可选的 `tool.json`。
@@ -44,4 +46,4 @@
 
 - 不提供 Web 官网、前端组件库或组件 Registry 服务。
 - 不内置远程云端托管服务或账号体系；配置与会话默认保存在本地用户/项目目录。
-- 不保证在未安装 `tmux` 等外部终端复用器时使用多窗格团队模式（此时回退或使用 `in-process` 模式）。
+- 不提供 Windows 原生的 tmux / iTerm2 多窗格团队集成，Windows 默认使用 `in-process` 模式。

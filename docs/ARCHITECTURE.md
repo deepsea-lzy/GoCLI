@@ -61,7 +61,7 @@ GoCLI/
 │   ├── prompt/                 # System Prompt 构建器与计划模式提示段落
 │   ├── session/                # 会话持久化与恢复
 │   ├── skills/                 # 技能目录解析、执行器、安装工具与 embed 内置技能
-│   ├── teams/                  # 团队协作、协调器、FileMailBox、in-process/tmux 后端
+│   ├── teams/                  # 团队协作、协调器、FileMailBox、in-process（默认）/tmux/iTerm2 后端
 │   ├── todo/                   # 会话级任务列表存储与 CRUD 工具
 │   ├── toolresult/             # 工具结果预算、溢出记录与重建状态
 │   ├── tools/                  # 工具接口、Registry、输出截断及内置文件/Shell/搜索/Worktree 工具
@@ -119,6 +119,13 @@ GoCLI/
 4. 如需用户确认，TUI 弹出 `dialog_permission` 等待选择。
 5. 工具执行完成后，输出经过 `tools.TruncateOutput` 保护与 `toolresult` 预算管理。
 6. 触发 `post_tool_use` Hook，并将结果写入对话上下文进入下一轮推理。
+
+### 3.4 团队协作后端与跨平台
+`internal/teams` 提供三种后端实现，当前 `TeamCreateTool` 通过 `detectBackend()` 固定选择 `in-process`：
+- `in-process`（默认）：`StartInProcessMember` 创建 goroutine 运行 `RunInProcessTeammate`，与 Leader 共享 `TeamManager`、工具注册表与进程内 `AgentEvent` 事件流；TUI 通过进度通道展示工具活动。成员空闲时每 500ms 轮询 `FileMailBox`，由 `SendMessage` 唤醒，完成任务后向 `lead` 发送结果。适用于 Windows、Linux、macOS。
+- `tmux`：`spawnTmuxTeammate` 通过 `tmux new-window` 启动 `gocli --teammate --team-name ... --agent-name ...` 子进程，任务先写入成员邮箱；父进程仅通过 `FileMailBox` 与子进程协作，不接收实时 `AgentEvent` 通道。仅适用于已运行 tmux 的类 Unix 环境；Windows 原生不支持（WSL/MSYS2 场景需自行确认 tmux 可用）。
+- `iTerm2`：`spawnITermTeammate` 通过 macOS `osascript` 在 iTerm2 新建标签页运行队友子进程；仅限 macOS 且需 iTerm2 与自动化权限。
+- 邮箱目录默认位于 `.gocli/teams/<team>/inboxes/`，可用环境变量 `GOCLI_TEAMS_DIR` 覆盖；文件锁采用锁文件 + 过期清理，适配本地与 CI 测试。
 
 ## 4. 核心依赖
 

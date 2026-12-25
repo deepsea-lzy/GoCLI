@@ -4,7 +4,7 @@
 
 - Go `1.25.0+`
 - Git
-- （可选）`tmux`：用于测试/使用 `tmux` 后端的多代理团队模式
+- （可选）`tmux` / iTerm2：仅在显式使用 `tmux` / iTerm2 子进程团队后端时需要（`tmux` 需类 Unix 环境，iTerm2 需 macOS）；默认 `in-process` 后端无需额外依赖，Windows 直接使用 `in-process`
 - 至少一个可用的 LLM API Key（Anthropic / OpenAI / OpenAI 兼容接口）
 
 ## 2. 本地运行与调试
