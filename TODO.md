@@ -28,4 +28,5 @@
 - [x] 补充 `internal/filehistory` 与 `internal/todo` 单元测试（备份/快照/回滚/上限/持久化，任务创建/查询/更新/删除/过滤/依赖去重与工具层执行）
 - [x] 补充 `internal/conversation`、`internal/planfile`、`internal/prompt` 单元测试（消息管理/上下文注入/截断，计划文件生命周期与持久化，系统提示词构建/分段排序/环境检测/计划模式提醒）
 - [x] 清理 `internal/tui/render.go` 中已弃用的 `strings.Title` 用法（改用 `cases.Title`）并补充 `internal/version` 与子代理标题渲染测试
+- [x] 补充 `internal/config` 与 `internal/mcp` 离线单元测试（配置加载/分层合并/校验/密钥与 token 解析，MCP 配置辅助、请求头注入、内存协议客户端与工具包装器）
 - [x] 优化 `internal/mcp/mcp.go` 中的版本号硬编码，引入 `internal/version` 包，支持通过 `-ldflags -X gocli/internal/version.Version=v0.2.0` 注入构建版本
