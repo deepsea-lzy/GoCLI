@@ -74,7 +74,8 @@ func (mb *FileMailBox) withLock(agentID string, fn func([]FileMailMessage) ([]Fi
 	
 	var lockFd *os.File
 	var err error
-	for attempt := 0; attempt < 10; attempt++ {
+	deadline := time.Now().Add(15 * time.Second)
+	for {
 		lockFd, err = os.OpenFile(lockFile, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0644)
 		if err == nil {
 			break
@@ -87,6 +88,9 @@ func (mb *FileMailBox) withLock(agentID string, fn func([]FileMailMessage) ([]Fi
 			if time.Since(info.ModTime()) > 10*time.Second {
 				os.Remove(lockFile)
 			}
+		}
+		if time.Now().After(deadline) {
+			return err
 		}
 		sleepMs := 5 + rand.Intn(96) 
 		time.Sleep(time.Duration(sleepMs) * time.Millisecond)

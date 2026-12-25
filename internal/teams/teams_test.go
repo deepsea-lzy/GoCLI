@@ -43,14 +43,21 @@ func TestFileMailBoxConcurrentSends(t *testing.T) {
 
 	const n = 20
 	var wg sync.WaitGroup
+	errCh := make(chan error, n)
 	for i := 0; i < n; i++ {
 		wg.Add(1)
 		go func(i int) {
 			defer wg.Done()
-			_ = mb.Send("dest", FileMailMessage{From: "sender", Text: "msg"})
+			if err := mb.Send("dest", FileMailMessage{From: "sender", Text: "msg"}); err != nil {
+				errCh <- err
+			}
 		}(i)
 	}
 	wg.Wait()
+	close(errCh)
+	for err := range errCh {
+		t.Errorf("send: %v", err)
+	}
 
 	got, err := mb.ReadUnread("dest")
 	if err != nil {
