@@ -26,4 +26,5 @@
 - [x] 完善 `internal/teams` 文档与跨平台说明（默认 `in-process`；`tmux`/iTerm2 为可选子进程后端，Windows 原生使用 `in-process`）
 - [x] 补充核心子系统的单元测试覆盖（`internal/tui/tui_test.go` 权限模式/权限弹窗/历史与恢复筛选，`internal/agent/integration_test.go` 权限确认、拒绝、沙箱与 Hooks 拦截）
 - [x] 补充 `internal/filehistory` 与 `internal/todo` 单元测试（备份/快照/回滚/上限/持久化，任务创建/查询/更新/删除/过滤/依赖去重与工具层执行）
+- [x] 补充 `internal/conversation`、`internal/planfile`、`internal/prompt` 单元测试（消息管理/上下文注入/截断，计划文件生命周期与持久化，系统提示词构建/分段排序/环境检测/计划模式提醒）
 - [x] 优化 `internal/mcp/mcp.go` 中的版本号硬编码，引入 `internal/version` 包，支持通过 `-ldflags -X gocli/internal/version.Version=v0.2.0` 注入构建版本
