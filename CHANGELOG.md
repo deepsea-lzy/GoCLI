@@ -18,6 +18,7 @@
 - 新增 `internal/tools` 离线单元测试：覆盖 `FileStateCache` 读取/修改校验、`EditFile`/`WriteFile` 的路径校验、覆盖保护与目录创建，以及 `Grep` 的包含文件过滤、正则错误与路径校验。
 - 新增 `internal/teams` 离线单元测试：覆盖 `SendMessage`/`TeamCreate`/`TeamDelete` 工具、进度跟踪与活动描述、成员生命周期与取消、消息注入、`BuildTeammateAddendum` 及协调工具过滤。
 - 新增 `internal/agents` 离线单元测试：覆盖任务管理器创建/状态/通知/取消/后台任务采纳、fork 会话构建、Agent 定义校验、进度事件发送与 slug 生成。
+- 新增 `internal/llm` 离线单元测试：覆盖客户端协议分派与缺失 API Key、错误类型与 Anthropic/OpenAI 错误分类、Anthropic/OpenAI/兼容协议消息构建、缓存控制标记及上下文长度错误识别。
 
 ### Fixed
 - 修复 `internal/tui/` 中 Esc 键判断与 Bubble Tea 键名不一致的问题（`escape` → `esc`），权限确认、会话恢复等弹窗按 Esc 可正常关闭。
