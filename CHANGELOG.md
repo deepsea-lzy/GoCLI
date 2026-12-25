@@ -14,6 +14,7 @@
 - 新增 `internal/conversation`、`internal/planfile`、`internal/prompt` 单元测试：覆盖对话消息追加/截断/长期记忆注入、计划文件创建保存读取与重置、系统提示词分段排序/环境检测/计划模式提醒。
 - 新增 `internal/version` 与 TUI 子代理标题渲染测试，覆盖默认版本号非空与 Agent 类型标题化显示。
 - 新增 `internal/config` 与 `internal/mcp` 离线单元测试：覆盖配置加载、分层合并、校验、API Key/token 解析，以及 MCP 传输配置、请求头注入、内存传输客户端调用与工具包装器行为。
+- 新增 `internal/commands` 离线单元测试：覆盖注册表冲突检测、别名解析、补全与列表、命令解析，以及 `help`/`mcp`/`status`/`memory`/`session`/`permission`/`skills`/`review` 处理器。
 
 ### Fixed
 - 修复 `internal/tui/` 中 Esc 键判断与 Bubble Tea 键名不一致的问题（`escape` → `esc`），权限确认、会话恢复等弹窗按 Esc 可正常关闭。
