@@ -24,7 +24,7 @@
 ### Fixed
 - 修复 `internal/tui/` 中 Esc 键判断与 Bubble Tea 键名不一致的问题（`escape` → `esc`），权限确认、会话恢复等弹窗按 Esc 可正常关闭。
 - 修复 `internal/todo` 中 `TaskList.Update` 单次更新里重复传入 `addBlocks` / `addBlockedBy` ID 时未去重的问题。
-- 修复 `internal/teams` 文件邮箱锁固定重试 10 次导致高并发写入偶发丢消息的问题，改为按超时重试并补充测试错误断言。
+- 修复 `internal/teams` 文件邮箱高并发写入偶发丢消息的问题：锁获取改为按超时重试，并把 Windows 下锁文件处于删除挂起状态时返回的 `Access is denied` 视为竞争而非致命错误，同时补充测试错误断言。
 
 ## [0.2.0] - 2026-12-25
 

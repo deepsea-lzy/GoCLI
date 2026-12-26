@@ -2,9 +2,12 @@ package teams
 
 import (
 	"encoding/json"
+	"errors"
+	"io/fs"
 	"math/rand"
 	"os"
 	"path/filepath"
+	"runtime"
 	"time"
 )
 
@@ -80,7 +83,7 @@ func (mb *FileMailBox) withLock(agentID string, fn func([]FileMailMessage) ([]Fi
 		if err == nil {
 			break
 		}
-		if !os.IsExist(err) {
+		if !isLockContention(err) {
 			return err
 		}
 		
@@ -112,6 +115,13 @@ func (mb *FileMailBox) withLock(agentID string, fn func([]FileMailMessage) ([]Fi
 
 	
 	return mb.writeInbox(agentID, messages)
+}
+
+func isLockContention(err error) bool {
+	if os.IsExist(err) {
+		return true
+	}
+	return runtime.GOOS == "windows" && errors.Is(err, fs.ErrPermission)
 }
 
 func (mb *FileMailBox) readInbox(agentID string) ([]FileMailMessage, error) {
